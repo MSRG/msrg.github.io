@@ -319,9 +319,15 @@ let browser;
   const snapPage = await snapContext.newPage();
   await snapPage.bringToFront();
   const rosterRoutes = ['/people/', '/research/quantum-computing-systems/', '/research/rca-aiops/', '/research/data-management/'];
-  for (const width of [1440, 390]) {
-    await snapPage.setViewportSize({ width, height: 900 });
+  report.scrollSnap = [];
+  // Compact desktop groups need a shorter viewport to exercise free scrolling.
+  for (const { width, height } of [{ width: 1440, height: 900 }, { width: 1440, height: 520 }, { width: 390, height: 900 }]) {
+    const viewportLabel = `${width}x${height}px`;
+    const checks = { width, height, headingChecks: 0, tallGroupChecks: 0, groupBottomChecks: 0 };
+    report.scrollSnap.push(checks);
+    await snapPage.setViewportSize({ width, height });
     for (const route of rosterRoutes) {
+      const label = `${route} at ${viewportLabel}`;
       await snapPage.goto(base + route);
       // Measure snap destinations independently of smooth-scroll animation timing.
       await snapPage.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' });
@@ -337,13 +343,13 @@ let browser;
             border: parseFloat(getComputedStyle(hero).borderTopWidth),
           };
         });
-        assert(Math.abs(opening.scroll) < 1, `${route}: opening snap must not scroll past the page top`);
-        assert(opening.gap >= 16 && opening.gap <= 24, `${route}: opening spacing must be compact and visible`);
-        assert.equal(opening.border, 0, `${route}: no colored line above the research header`);
+        assert(Math.abs(opening.scroll) < 1, `${label}: opening snap must not scroll past the page top`);
+        assert(opening.gap >= 16 && opening.gap <= 24, `${label}: opening spacing must be compact and visible`);
+        assert.equal(opening.border, 0, `${label}: no colored line above the research header`);
         await snapPage.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
         await snapPage.mouse.wheel(0, -1500);
         await snapPage.waitForTimeout(500);
-        assert(Math.abs(await snapPage.evaluate(() => scrollY)) < 1, `${route}: scrolling back up must reach the page top`);
+        assert(Math.abs(await snapPage.evaluate(() => scrollY)) < 1, `${label}: scrolling back up must reach the page top`);
       }
       const group = snapPage.locator('.roster-group').filter({ has: snapPage.locator('.section-context-sub', { hasText: /^PhD$/ }) });
       const bounds = await group.evaluate(element => {
@@ -362,7 +368,7 @@ let browser;
           if (stable >= 3) return current;
           previous = current;
         }
-        throw new Error(`${route}: scroll position did not settle`);
+        throw new Error(`${label}: scroll position did not settle`);
       };
       await scrollTo(bounds.top - 40);
       const headingAligned = await group.evaluate(element => {
@@ -371,17 +377,25 @@ let browser;
         return Math.abs(heading.top - (navigation.bottom - 1)) < 2
           && element.getBoundingClientRect().top > navigation.bottom - heading.height;
       });
-      assert(headingAligned, `${route} at ${width}px: group heading must snap flush below navigation`);
+      assert(headingAligned, `${label}: group heading must snap flush below navigation`);
+      checks.headingChecks++;
       if (bounds.bottom - bounds.top > 630) {
         const middle = (bounds.top + bounds.bottom) / 2;
-        assert(Math.abs(await scrollTo(middle) - middle) < 2, `${route}: middle of a tall group must scroll freely`);
+        assert(Math.abs(await scrollTo(middle) - middle) < 2, `${label}: middle of a tall group must scroll freely`);
+        checks.tallGroupChecks++;
       }
       // Short groups legitimately remain within proximity of their top target.
       if (bounds.bottom - bounds.top > 270) {
         const pastBottom = bounds.bottom + 80;
-        assert(Math.abs(await scrollTo(pastBottom) - pastBottom) < 2, `${route}: roster bottom must not create a snap stop`);
+        assert(Math.abs(await scrollTo(pastBottom) - pastBottom) < 2, `${label}: roster bottom must not create a snap stop`);
+        checks.groupBottomChecks++;
       }
     }
+    if (width === 1440 && height === 520) {
+      assert(checks.tallGroupChecks > 0, `${viewportLabel}: short desktop must exercise free scrolling within a tall group`);
+      assert(checks.groupBottomChecks > 0, `${viewportLabel}: short desktop must exercise scrolling past a group bottom`);
+    }
+    console.log(`${engine}: ${viewportLabel} scroll checks passed (${checks.headingChecks} headings, ${checks.tallGroupChecks} tall-group middles, ${checks.groupBottomChecks} group bottoms)`);
   }
   await snapContext.close();
   async function openPersonalPage() {
