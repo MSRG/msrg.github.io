@@ -156,7 +156,7 @@
           "type": "object",
           "default": {},
           "section": "Alumni outcome",
-          "help": "Optional: the confirmed first professional role after the degree represented by this profile. Shown only in the alumni list, including after a scheduled transition. Keep this historical job when later employment changes. Leave absent if unknown; remove the item to clear it.",
+          "help": "Optional: the confirmed first professional role after the degree represented by this profile. Shown only in the alumni list, including after a scheduled transition. Keep this historical job when later employment changes. Leave absent if unknown or this profile does not represent a completed degree; remove the item to clear it.",
           "fields": [
             {
               "key": "role",

@@ -206,16 +206,18 @@ class RosterTransitionTests(unittest.TestCase):
             self.assertIn(f'href="{self.outcome["source_url"]}"', unescape(row))
             self.assertIn(f"Source for test-{slug}'s first job after graduation", unescape(row))
             self.assertIn("(2026)", row)
-        for html in (before, after):
+        for html, visitor_active in ((before, True), (after, False)):
             row = re.search(r'<li\b[^>]*id="member-test-manual-visitor".*?</li>', html, re.S)[0]
             self.assertIn("Engineer at Example Lab", row)
             self.assertNotIn(">Source</a>", row)
             self.assertIn("Visiting researcher", row)
             self.assertIn("Award: Research award", row)
-            for slug in ("manual", "visitor-1"):
-                match = re.search(rf'<li\b[^>]*id="member-test-{slug}".*?</li>', html, re.S)
-                if match:
-                    self.assertNotIn("alumni-outcome", match[0])
+            for slug, active in (("manual", False), ("visitor-1", visitor_active)):
+                self.assert_placement(html, slug, active)
+                tag = "article" if active else "li"
+                match = re.search(rf'<{tag}\b[^>]*id="member-test-{slug}".*?</{tag}>', html, re.S)
+                self.assertIsNotNone(match, slug)
+                self.assertNotIn("alumni-outcome", match[0])
 
     def test_roster_clock_stays_fixed_when_build_time_crosses_midnight(self):
         # Reproduce the clock drift that made the Windows leap-year test flaky,

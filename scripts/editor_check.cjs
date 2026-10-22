@@ -24,6 +24,9 @@ let browser;
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, bypassCSP: true });
   page.setDefaultTimeout(15000);
   const errors = []; page.on('pageerror', error => errors.push(error.message));
+  async function assertFocused(control, description) {
+    assert.equal(await control.evaluate(element => document.activeElement === element), true, description);
+  }
   // Exercise preview availability independently of the real Hugo lifecycle tests.
   let previewState = { state: 'starting', message: 'Starting the local preview…' };
   await page.route(base + '/api/preview', route => route.fulfill({ json: previewState }));
@@ -51,11 +54,21 @@ let browser;
   await page.getByLabel('Award page *', { exact: true }).fill('https://example.org/award');
   const outcome = page.locator('#field-first_job');
   const addOutcome = outcome.getByRole('button', { name: 'Add first job after graduation', exact: true });
-  await addOutcome.click();
+  const jobTitle = outcome.getByLabel('Job title *', { exact: true });
+  const employer = outcome.getByLabel('Employer / institution *', { exact: true });
+  const sourceURL = outcome.getByLabel('First-job source URL', { exact: true });
+  const removeOutcome = outcome.getByRole('button', { name: 'Remove item', exact: true });
+  assert.equal(await addOutcome.getAttribute('aria-describedby'), 'first_job-help');
+  assert.match(await addOutcome.evaluate(element => document.getElementById(element.getAttribute('aria-describedby')).textContent), /Keep this historical job/);
+  await addOutcome.focus(); await page.keyboard.press('Enter');
   assert.equal(await addOutcome.isVisible(), false, 'Only one first job is allowed');
-  await outcome.getByLabel('Job title *', { exact: true }).fill('Researcher');
-  await outcome.getByLabel('Employer / institution *', { exact: true }).fill('Example Lab');
-  await outcome.getByLabel('First-job source URL', { exact: true }).fill('https://example.org/biography');
+  await assertFocused(jobTitle, 'Keyboard Add focuses Job title');
+  await page.keyboard.type('Researcher'); await page.keyboard.press('Tab');
+  await assertFocused(employer, 'Tab reaches Employer');
+  await page.keyboard.type('Example Lab'); await page.keyboard.press('Tab');
+  await assertFocused(sourceURL, 'Tab reaches Source');
+  await page.keyboard.type('https://example.org/biography'); await page.keyboard.press('Tab');
+  await assertFocused(removeOutcome, 'Tab reaches Remove item');
   async function addItem(key, value) {
     await page.locator('#' + key).fill(value);
     await page.locator('#' + key).press('Enter');
@@ -107,16 +120,27 @@ let browser;
   const savedProfile = await (await page.request.get(base + '/api/profiles/jane-doe')).json();
   assert.deepEqual(savedProfile.data.first_job,
     { role: 'Researcher', organization: 'Example Lab', source_url: 'https://example.org/biography' });
+  // Reload without moving focus to the reload button; saved rows must not take focus.
+  const titleId = await jobTitle.getAttribute('id');
+  await page.locator('#preview').focus();
+  await page.locator('#reload').evaluate(button => button.click());
+  await page.waitForFunction(id => !document.getElementById(id) && !document.querySelector('#save').disabled, titleId);
+  await assertFocused(page.locator('#preview'), 'Loading existing rows preserves focus outside the form');
   await outcome.getByLabel('Job title *', { exact: true }).fill('Research Fellow');
   await outcome.getByLabel('First-job source URL', { exact: true }).fill('');
   await save();
   assert.equal(await outcome.getByLabel('Job title *', { exact: true }).inputValue(), 'Research Fellow');
-  await outcome.getByRole('button', { name: 'Remove item', exact: true }).click();
+  await removeOutcome.focus(); await page.keyboard.press('Space');
+  await assertFocused(addOutcome, 'Keyboard Remove returns focus to the visible Add button');
+  await page.keyboard.press('Tab');
+  await assertFocused(page.getByRole('button', { name: 'Remove Quantum Computing', exact: true }), 'Tab reaches the next field\'s existing item');
+  await page.keyboard.press('Tab');
+  await assertFocused(page.locator('#interests'), 'Tab continues through the form after Remove');
   await save();
   assert.equal(await addOutcome.isVisible(), true);
   const clearedProfile = await (await page.request.get(base + '/api/profiles/jane-doe')).json();
   assert.deepEqual(clearedProfile.data.first_job, {});
-  console.log('First job create, edit, and remove passed');
+  console.log('First job keyboard focus, tab order, help, reload, create, edit, and remove passed');
 
   await choose('personal');
   console.log('Personal page form loaded');
@@ -165,6 +189,7 @@ let browser;
   async function addTimeline(title) {
     await timeline.getByRole('button', { name: 'Add timeline', exact: true }).click();
     const row = timelineRows.last();
+    await assertFocused(row.getByLabel('Period', { exact: true }), 'Adding a timeline row focuses its first field');
     await row.getByLabel('Title *', { exact: true }).fill(title);
     await row.getByLabel('Period', { exact: true }).fill('2026');
     await row.getByLabel('Description', { exact: true }).fill('Details for ' + title);
@@ -182,7 +207,9 @@ let browser;
   const moveDown = timelineRows.first().getByRole('button', { name: 'Move down', exact: true });
   await moveDown.focus(); await page.keyboard.press('Enter');
   await assertTimeline(['Third', 'First', 'Second']);
-  await timelineRows.nth(1).getByRole('button', { name: 'Remove item', exact: true }).click();
+  await timelineRows.nth(1).getByRole('button', { name: 'Remove item', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await assertFocused(timeline.getByRole('button', { name: 'Add timeline', exact: true }), 'Removing a repeatable row focuses Add');
   await assertTimeline(['Third', 'Second']);
   await addTimeline('Fourth');
   await save();

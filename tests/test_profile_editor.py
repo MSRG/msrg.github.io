@@ -88,10 +88,12 @@ class ProfileEditorTests(unittest.TestCase):
                    job | {"source_url": "javascript:alert(1)"},
                    job | {"source_url": "//example.org/"},
                    job | {"source_url": "https://example.org/a b"}]
-        for outcome in invalid:
-            with self.subTest(outcome=outcome), self.assertRaisesRegex(ValueError, "first_job"):
-                self.store.save({"slug": "jane-doe", "data": self.sample() | {"first_job": outcome}})
-        self.assertEqual(list((self.root / "content/people").iterdir()), [])
+        for index, outcome in enumerate(invalid):
+            slug = f"invalid-job-{index}"
+            with self.subTest(outcome=outcome):
+                with self.assertRaisesRegex(ValueError, "first_job"):
+                    self.store.save({"slug": slug, "data": self.sample(slug) | {"first_job": outcome}})
+                self.assertFalse((self.root / "content/people" / f"{slug}.md").exists())
 
     def test_invalid_role_dates_links_and_paths_cannot_be_saved(self):
         for update in [{"role": "Unsupported degree"}, {"status": "unknown"},
