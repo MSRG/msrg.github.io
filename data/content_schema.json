@@ -151,6 +151,38 @@
           "help": "Optional. Only the year is displayed for alumni. A build after this period moves the person to alumni (Toronto time). Leave empty if uncertain; expected graduation alone need not end membership."
         },
         {
+          "key": "first_job",
+          "label": "First job after graduation",
+          "type": "object",
+          "default": {},
+          "section": "Alumni outcome",
+          "help": "Optional: the confirmed first professional role after the degree represented by this profile. Shown only in the alumni list, including after a scheduled transition. Keep this historical job when later employment changes. Leave absent if unknown; remove the item to clear it.",
+          "fields": [
+            {
+              "key": "role",
+              "label": "Job title",
+              "type": "string",
+              "default": "",
+              "required": true
+            },
+            {
+              "key": "organization",
+              "label": "Employer / institution",
+              "type": "string",
+              "default": "",
+              "required": true
+            },
+            {
+              "key": "source_url",
+              "label": "First-job source URL",
+              "type": "string",
+              "default": "",
+              "format": "url",
+              "help": "Optional public evidence confirming this was the first job after the relevant degree. Shown as a Source link. Otherwise record member confirmation in a source comment or pull request; a current employer alone is not evidence."
+            }
+          ]
+        },
+        {
           "key": "research",
           "label": "Research areas",
           "type": "strings",

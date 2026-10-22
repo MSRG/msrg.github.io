@@ -49,6 +49,13 @@ let browser;
   assert.equal(await page.getByLabel('Award name').evaluate(input => input === document.activeElement), true);
   await page.getByLabel('Award name').fill('Example award');
   await page.getByLabel('Award page *', { exact: true }).fill('https://example.org/award');
+  const outcome = page.locator('#field-first_job');
+  const addOutcome = outcome.getByRole('button', { name: 'Add first job after graduation', exact: true });
+  await addOutcome.click();
+  assert.equal(await addOutcome.isVisible(), false, 'Only one first job is allowed');
+  await outcome.getByLabel('Job title *', { exact: true }).fill('Researcher');
+  await outcome.getByLabel('Employer / institution *', { exact: true }).fill('Example Lab');
+  await outcome.getByLabel('First-job source URL', { exact: true }).fill('https://example.org/biography');
   async function addItem(key, value) {
     await page.locator('#' + key).fill(value);
     await page.locator('#' + key).press('Enter');
@@ -95,6 +102,21 @@ let browser;
   assert.deepEqual(await items('interests'), ['Quantum Computing']);
   assert.equal(await page.locator('#slug').getAttribute('readonly'), null);
   await page.waitForFunction(() => { const image = document.querySelector('.portrait-preview'); return image.complete && image.naturalWidth > 0; });
+  assert.equal(await outcome.getByLabel('Job title *', { exact: true }).inputValue(), 'Researcher');
+  assert.equal(await addOutcome.isVisible(), false);
+  const savedProfile = await (await page.request.get(base + '/api/profiles/jane-doe')).json();
+  assert.deepEqual(savedProfile.data.first_job,
+    { role: 'Researcher', organization: 'Example Lab', source_url: 'https://example.org/biography' });
+  await outcome.getByLabel('Job title *', { exact: true }).fill('Research Fellow');
+  await outcome.getByLabel('First-job source URL', { exact: true }).fill('');
+  await save();
+  assert.equal(await outcome.getByLabel('Job title *', { exact: true }).inputValue(), 'Research Fellow');
+  await outcome.getByRole('button', { name: 'Remove item', exact: true }).click();
+  await save();
+  assert.equal(await addOutcome.isVisible(), true);
+  const clearedProfile = await (await page.request.get(base + '/api/profiles/jane-doe')).json();
+  assert.deepEqual(clearedProfile.data.first_job, {});
+  console.log('First job create, edit, and remove passed');
 
   await choose('personal');
   console.log('Personal page form loaded');

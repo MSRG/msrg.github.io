@@ -7,11 +7,15 @@ from html import unescape
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from content_model import update_profile_text
+
 HUGO = os.environ.get("HUGO_BIN") or shutil.which("hugo")
 
 
@@ -42,6 +46,15 @@ class RosterTransitionTests(unittest.TestCase):
         cls.add_member("day", "PhD Student", "current", "2026-08-15")
         cls.add_member("year", "PhD Student", "current", "2026")
         cls.add_member("leap", "PhD Student", "current", "2028-02")
+        # Synthetic outcomes stay in this disposable site, never in real member data.
+        cls.outcome = {"role": "Researcher <script>alert(1)</script>",
+                       "organization": "Research & Development",
+                       "source_url": "https://example.org/career?degree=phd&role=first"}
+        for slug, outcome in (("regular", cls.outcome), ("visitor-0", cls.outcome),
+                              ("manual-visitor", {"role": "Engineer", "organization": "Example Lab"}),
+                              ("manual", {})):
+            path = cls.project / "content/people" / f"test-{slug}.md"
+            path.write_text(update_profile_text(path.read_text(), {"first_job": outcome}))
 
     @classmethod
     def tearDownClass(cls):
@@ -177,6 +190,33 @@ class RosterTransitionTests(unittest.TestCase):
                 self.assert_placement(research_before, slug, True)
                 self.assertNotIn(f'id="member-test-{slug}"', research_after)
 
+    def test_first_jobs_follow_effective_alumni_status_and_escape_text(self):
+        before, research_before = self.build("2026-09-01T03:59:59Z")
+        after, research_after = self.build("2026-09-01T04:00:00Z")
+        for html in (research_before, research_after):
+            self.assertNotIn('class="alumni-outcome"', html)
+        for slug in ("regular", "visitor-0"):
+            card = re.search(rf'<article\b[^>]*id="member-test-{slug}".*?</article>', before, re.S)[0]
+            self.assertNotIn("First job after graduation", card)
+            row = re.search(rf'<li\b[^>]*id="member-test-{slug}".*?</li>', after, re.S)[0]
+            self.assertIn("First job after graduation:", row)
+            self.assertIn(self.outcome["role"], unescape(row))
+            self.assertIn(self.outcome["organization"], unescape(row))
+            self.assertNotIn("<script>", row)
+            self.assertIn(f'href="{self.outcome["source_url"]}"', unescape(row))
+            self.assertIn(f"Source for test-{slug}'s first job after graduation", unescape(row))
+            self.assertIn("(2026)", row)
+        for html in (before, after):
+            row = re.search(r'<li\b[^>]*id="member-test-manual-visitor".*?</li>', html, re.S)[0]
+            self.assertIn("Engineer at Example Lab", row)
+            self.assertNotIn(">Source</a>", row)
+            self.assertIn("Visiting researcher", row)
+            self.assertIn("Award: Research award", row)
+            for slug in ("manual", "visitor-1"):
+                match = re.search(rf'<li\b[^>]*id="member-test-{slug}".*?</li>', html, re.S)
+                if match:
+                    self.assertNotIn("alumni-outcome", match[0])
+
     def test_roster_clock_stays_fixed_when_build_time_crosses_midnight(self):
         # Reproduce the clock drift that made the Windows leap-year test flaky,
         # without relying on machine speed or sleeping during every CI run.
@@ -208,6 +248,10 @@ class RosterTransitionTests(unittest.TestCase):
                     if kind == "people":
                         self.assertEqual(data["slug"], "schema-example")
                         self.assertEqual(data["name"], "Schema Example")
+                        self.assertEqual(data["first_job"], {})
+                        # A generated profile must stay editable after an outcome is added.
+                        edited = update_profile_text(text, {"first_job": self.outcome})
+                        self.assertEqual(tomllib.loads(edited.split('+++')[1]), data | {"first_job": self.outcome})
                         for role in self.roles:
                             self.assertIn(role, text)
                 finally:
