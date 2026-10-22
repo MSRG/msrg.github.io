@@ -2,7 +2,7 @@
   <div class="person-card-portrait">
     {{ partial "person-avatar.html" (dict "page" . "class" "") }}
   </div>
-  <div class="person-card-body stack-tight">
+  <div class="person-card-body">
     <h3>{{ partial "page-title.html" . }}</h3>
     <p class="muted person-card-role">{{ .Params.role }}{{ if eq .Params.status "visiting" }} · Visiting researcher{{ end }}</p>
     {{ with .Params.location }}<p class="muted">{{ . }}</p>{{ end }}
