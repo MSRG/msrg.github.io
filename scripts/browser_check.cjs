@@ -321,7 +321,7 @@ let browser;
   const rosterRoutes = ['/people/', '/research/quantum-computing-systems/', '/research/rca-aiops/', '/research/data-management/'];
   report.scrollSnap = [];
   // Compact desktop groups need a shorter viewport to exercise free scrolling.
-  for (const { width, height } of [{ width: 1440, height: 900 }, { width: 1440, height: 520 }, { width: 390, height: 900 }]) {
+  for (const { width, height } of [{ width: 1440, height: 900 }, { width: 1440, height: 420 }, { width: 390, height: 900 }]) {
     const viewportLabel = `${width}x${height}px`;
     const checks = { width, height, headingChecks: 0, tallGroupChecks: 0, groupBottomChecks: 0 };
     report.scrollSnap.push(checks);
@@ -391,7 +391,7 @@ let browser;
         checks.groupBottomChecks++;
       }
     }
-    if (width === 1440 && height === 520) {
+    if (width === 1440 && height === 420) {
       assert(checks.tallGroupChecks > 0, `${viewportLabel}: short desktop must exercise free scrolling within a tall group`);
       assert(checks.groupBottomChecks > 0, `${viewportLabel}: short desktop must exercise scrolling past a group bottom`);
     }
