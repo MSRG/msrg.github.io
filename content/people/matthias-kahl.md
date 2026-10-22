@@ -3,6 +3,9 @@
 # End year source: https://www.asg.ed.tum.de/sipeo/team/dr-rer-nat-matthias-kahl/
 name = "Matthias Kahl"
 slug = "matthias-kahl"
+# First-job university CV checked 2026-10-22: PhD candidate 2015-2019,
+# elunic 2019-2020, then TUM postdoc from 2020. The live CV URL is now unavailable.
+first_job = { role = "Data Science Consultant", organization = "elunic AG", source_url = "https://web.archive.org/web/20260612105638/https://www.asg.ed.tum.de/sipeo/team/dr-rer-nat-matthias-kahl/" }
 role = "PhD Student"
 status = "alumni"
 location = "MSRG alumnus"
