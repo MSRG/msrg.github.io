@@ -469,13 +469,6 @@
           "editor": false
         },
         {
-          "key": "tags",
-          "label": "Tags",
-          "type": "strings",
-          "suggestions_source": "saved_values",
-          "default": []
-        },
-        {
           "key": "related_datasets",
           "label": "Related datasets",
           "type": "strings",

@@ -32,7 +32,6 @@ taxonomies:
   research: research
   status: statuses
   publication_type: publication-types
-  tag: tags
 
 permalinks:
   personal: /~:contentbasename/

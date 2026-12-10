@@ -49,7 +49,7 @@ in the terminal (usually **http://127.0.0.1:1313/**); **Ctrl+C** stops both.
 | Choose | What you can do |
 | --- | --- |
 | Member profiles | Update your details, research areas, links, awards, and portrait. |
-| Publications | Add papers, abstracts, authors, research outcomes, tags, and related datasets. |
+| Publications | Add papers, abstracts, authors, research outcomes, and related datasets. |
 | Personal Pages | Build a page from a template or preview your custom website. |
 | Datasets and downloads | Add descriptions, related papers, download links, and files. |
 
@@ -104,7 +104,7 @@ Choose **Publication type** from the dropdown. If the correct type is missing,
 contact the site owner to have it added.
 For authors, search website members and their published name variants, or type
 another author's name. Press **Enter** or choose **Add** for each author, in the
-order shown on the paper. Tags and other item lists work the same way; you can
+order shown on the paper. Other item lists work the same way; you can
 also paste a list with line breaks.
 Add research areas and related datasets where relevant.
 

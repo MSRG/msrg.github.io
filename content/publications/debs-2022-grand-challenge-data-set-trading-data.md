@@ -5,6 +5,5 @@ authors = ["Sebastian Frischbier", "Jawad Tahir", "Christoph Doblander", "Arne H
 venue = "Zenodo"
 publication_type = "Dataset"
 research = ["data-management"]
-tags = ["benchmarking"]
 external_url = "https://zenodo.org/records/6382482"
 +++

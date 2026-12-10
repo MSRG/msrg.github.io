@@ -142,11 +142,6 @@ class WebsiteEditorTests(unittest.TestCase):
             {'value': 'Distributed Systems', 'label': 'Distributed Systems'},
             {'value': 'Quantum Computing', 'label': 'Quantum Computing'}])
         self.assertNotIn('suggestions', fields['author_names'], 'Do not suggest other members names for this member')
-        self.store.save({'kind': 'publications', 'slug': 'paper', 'data': defaults('publications') | {
-            'title': 'Paper', 'authors': ['Jane Doe'], 'year': 2026, 'venue': 'Conference',
-            'external_url': 'https://example.org/paper', 'tags': ['systems', 'quantum']}})
-        tags = next(field for field in self.store.schema('publications')['schema']['fields'] if field['key'] == 'tags')
-        self.assertEqual([item['value'] for item in tags['suggestions']], ['quantum', 'systems'])
 
     def test_personal_templates_edit_structured_sections_and_upload_assets(self):
         with self.assertRaises(ValueError):

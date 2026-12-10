@@ -7,10 +7,11 @@
 {{- end -}}
 {{- $records := slice -}}
 {{- range sort .RegularPages "Params.year" "desc" -}}
-  {{- $search := printf "%s %s %v %v %v %s" .Title .Params.venue .Params.year .Params.authors .Params.tags (.Params.abstract | default "" | plainify) -}}
+  {{- /* Page text is searchable too, e.g. an earlier preprint title mentioned there. */ -}}
+  {{- $search := printf "%s %s %v %v %s %s" .Title .Params.venue .Params.year .Params.authors (.Params.abstract | default "" | plainify) .Plain -}}
   {{- range .Params.authors -}}
     {{- with index $aliases (lower .) -}}{{- $search = printf "%s %s" $search . -}}{{- end -}}
   {{- end -}}
-  {{- $records = $records | append (dict "title" .Title "url" .RelPermalink "authors" .Params.authors "venue" .Params.venue "year" .Params.year "type" .Params.publication_type "tags" (.Params.tags | default (slice)) "research" (.Params.research | default (slice)) "search" (lower $search)) -}}
+  {{- $records = $records | append (dict "title" .Title "url" .RelPermalink "authors" .Params.authors "venue" .Params.venue "year" .Params.year "type" .Params.publication_type "research" (.Params.research | default (slice)) "search" (lower $search)) -}}
 {{- end -}}
 {{- $records | jsonify -}}

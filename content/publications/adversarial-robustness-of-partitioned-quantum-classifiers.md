@@ -5,6 +5,5 @@ authors = ["Pouya Kananian", "Hans-Arno Jacobsen"]
 venue = "arXiv"
 publication_type = "ArXiv Preprint"
 research = ["quantum-computing-systems"]
-tags = ["quantum-systems"]
 preprint_url = "https://arxiv.org/abs/2502.20403"
 +++
