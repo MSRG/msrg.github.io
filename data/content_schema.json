@@ -152,16 +152,16 @@
         },
         {
           "key": "first_job",
-          "label": "First job after MSRG",
-          "add_label": "Add first job after MSRG",
+          "label": "Next step after MSRG",
+          "add_label": "Add next step after MSRG",
           "type": "object",
           "default": {},
           "section": "Alumni outcome",
-          "help": "Optional: the confirmed first job this person took after leaving MSRG; for students, the first job after completing the degree on this profile (a further degree is not a job). Shown next to the name in the alumni list, including after a scheduled transition. Keep this historical job when later employment changes; a current employer alone does not establish it. Leave absent if unknown; remove the item to clear it.",
+          "help": "Optional: what this person did right after MSRG, such as a first job or, for master's and undergraduate students, a further degree. Shown next to their name in the alumni list. Leave empty if unknown.",
           "fields": [
             {
               "key": "role",
-              "label": "Job title",
+              "label": "Job title / degree",
               "type": "string",
               "default": "",
               "required": true

@@ -202,7 +202,7 @@ class RosterTransitionTests(unittest.TestCase):
             # The outcome shares the name's line: no visible label or source link,
             # but screen readers still hear what the arrow means.
             self.assertIn(f'{self.outcome["role"]}, {self.outcome["organization"]}', unescape(row))
-            self.assertIn('<span class="sr-only">First job after MSRG: </span>', row)
+            self.assertIn('<span class="sr-only">After MSRG: </span>', row)
             self.assertNotIn("First job after graduation", row)
             self.assertNotIn(">Source</a>", row)
             self.assertNotIn("<script>", row)
