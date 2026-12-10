@@ -1320,11 +1320,6 @@ button:disabled { cursor: default; opacity: 0.6; }
 .research-stats a:focus-visible { background: var(--area-accent); color: #ffffff; }
 .research-stats strong { font-size: 1.1em; }
 
-.research-section-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; }
-.research-section-links a { padding: 0.25rem 0.95rem; border: 2px solid var(--area-accent); border-radius: 999px; color: var(--area-ink); font-weight: 600; text-decoration: none; }
-.research-section-links a:hover,
-.research-section-links a:focus-visible { background: var(--area-accent); color: #ffffff; }
-
 .research-area .prose h2::after {
   content: "";
   display: block;

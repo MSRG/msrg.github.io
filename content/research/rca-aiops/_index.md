@@ -4,7 +4,6 @@ slug = "rca-aiops"
 aliases = ["/research/distributed-machine-learning/"]
 legacy_research_ids = ["distributed-machine-learning"]
 layout = "area"
-show_section_links = true
 weight = 20
 accent = "teal"
 question = "How can we turn operational telemetry into reliable diagnosis and actionable incident response?"

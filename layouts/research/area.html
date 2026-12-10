@@ -15,6 +15,8 @@
       {{ end }}
     {{ end }}
   {{ end }}
+  {{/* The outcomes section lists both publication outcomes and data sets. */}}
+  {{ $outcomeCount := add (len $outcomes) (len $datasets) }}
 
   <article class="research-area{{ with .Params.accent }} area-{{ . }}{{ end }}">
     <section class="page-hero scroll-section">
@@ -36,11 +38,8 @@
             <ul class="research-stats">
               <li><a href="#people"><strong>{{ len $people }}</strong> {{ if eq (len $people) 1 }}researcher{{ else }}researchers{{ end }} in this area</a></li>
               <li><a href="{{ $allPublications }}"><strong>{{ len $publications }}</strong> {{ if eq (len $publications) 1 }}publication{{ else }}publications{{ end }}</a></li>
-              {{ with $datasets }}<li><a href="#outcomes"><strong>{{ len . }}</strong> {{ if eq (len .) 1 }}data set{{ else }}data sets{{ end }}</a></li>{{ end }}
+              {{ with $outcomeCount }}<li><a href="#outcomes"><strong>{{ . }}</strong> {{ if eq . 1 }}research outcome{{ else }}research outcomes{{ end }}</a></li>{{ end }}
             </ul>
-            {{ if .Params.show_section_links }}
-              <p class="research-section-links"><a href="#outcomes">Outcomes</a> <a href="#publications">Publications</a> <a href="#people">People</a></p>
-            {{ end }}
           </div>
           {{ with .Params.hero_art }}
             <figure class="research-hero-art"><img src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}"></figure>
@@ -57,7 +56,7 @@
       </div>
     </section>
 
-    {{ if or $outcomes $datasets }}
+    {{ if $outcomeCount }}
     <section id="outcomes" class="page-section page-section-alt scroll-section">
       <div class="site-shell">
         <div class="section-heading">
