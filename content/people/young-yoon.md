@@ -1,6 +1,7 @@
 +++
 name = "Young Yoon"
 slug = "young-yoon"
+first_job = { role = "Senior Engineer", organization = "Samsung Electronics" }
 role = "PhD Student"
 status = "alumni"
 start_date = "2008-09"

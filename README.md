@@ -82,6 +82,10 @@ Alumni lists show only the end year, but saved dates remain public in the reposi
 Once you're an alumni, remove your start date from your profile if you prefer not 
 to share that.
 
+Under **Alumni outcome**, you can add what a member did right after MSRG: their
+first job or, for master's and undergraduate students, a further degree. It
+appears next to their name in the alumni list.
+
 ### Add or edit publications
 
 Choose **Publications**, select a paper or **New entry**, and fill in

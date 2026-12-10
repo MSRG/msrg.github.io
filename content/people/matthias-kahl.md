@@ -3,6 +3,7 @@
 # End year source: https://www.asg.ed.tum.de/sipeo/team/dr-rer-nat-matthias-kahl/
 name = "Matthias Kahl"
 slug = "matthias-kahl"
+first_job = { role = "Data Science Consultant", organization = "elunic AG" }
 role = "PhD Student"
 status = "alumni"
 location = "MSRG alumnus"

@@ -16,4 +16,5 @@ end_date = "2026-08"
 scholar = "https://scholar.google.com/citations?user=cOe8jYoAAAAJ&hl=en"
 dblp = "https://dblp.org/pid/254/3540.html"
 researchgate = "https://www.researchgate.net/profile/Michael-Dangana"
+first_job = { role = "Founder", organization = "Eonforge Inc" }
 +++

@@ -6,6 +6,10 @@
       <li id="member-{{ .Params.slug }}">
         <span>{{ partial "page-title.html" . }}{{ with $endYear }} <span class="muted">({{ . }})</span>{{ end }}{{ if or (eq .Params.status "visiting") (.Params.visiting | default false) }} <span class="muted">· Visiting researcher</span>{{ end }}</span>
         {{ partial "profile-links.html" (dict "page" . "class" "profile-links profile-links-inline" "awardsFirst" true) }}
+        {{ with .Params.first_job }}
+          {{/* The alumni intro explains the arrow; screen readers hear the label instead. */}}
+          <span class="alumni-outcome muted"><span aria-hidden="true">→ </span><span class="sr-only">After MSRG: </span>{{ .role }}, {{ .organization }}</span>
+        {{ end }}
       </li>
     {{ end }}
   </ul>

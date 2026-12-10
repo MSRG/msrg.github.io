@@ -26,6 +26,9 @@
       <div class="section-heading">
         <p class="eyebrow">Alumni archive</p>
         <h2>Former members</h2>
+        {{ $outcomes := 0 }}
+        {{ range $alumni }}{{ with .Params.first_job }}{{ $outcomes = add $outcomes 1 }}{{ end }}{{ end }}
+        {{ if $outcomes }}<p class="alumni-intro">The arrow (→) shows where a member went after MSRG: their first job or a further degree.</p>{{ end }}
       </div>
 
       {{ range hugo.Data.content_schema.types.people.groups }}

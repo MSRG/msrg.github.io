@@ -8,4 +8,5 @@ end_date = "2024-07"
 location = "Toronto, Canada"
 research = []
 linkedin = "https://www.linkedin.com/in/vikikumarprasad/"
+first_job = { role = "Assistant Professor", organization = "University of Calgary" }
 +++

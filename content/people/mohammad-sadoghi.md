@@ -12,4 +12,5 @@ dblp = "https://dblp.org/pid/56/7016"
 linkedin = "https://www.linkedin.com/in/mohammad-sadoghi/"
 homepage = "https://expolab.org/"
 end_date = "2013"
+first_job = { role = "Research Staff Member", organization = "IBM T.J. Watson Research Center" }
 +++

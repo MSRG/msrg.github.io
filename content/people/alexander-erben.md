@@ -3,6 +3,7 @@
 # End year source: https://openreview.net/profile?id=~Alexander_Erben1
 name = "Alexander Erben"
 slug = "alexander-erben"
+first_job = { role = "Staff Researcher", organization = "Epoch AI" }
 role = "PhD Student"
 status = "alumni"
 location = "MSRG alumnus"

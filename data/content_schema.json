@@ -151,6 +151,31 @@
           "help": "Optional. Only the year is displayed for alumni. A build after this period moves the person to alumni (Toronto time). Leave empty if uncertain; expected graduation alone need not end membership."
         },
         {
+          "key": "first_job",
+          "label": "Next step after MSRG",
+          "add_label": "Add next step after MSRG",
+          "type": "object",
+          "default": {},
+          "section": "Alumni outcome",
+          "help": "Optional: what this person did right after MSRG, such as a first job or, for master's and undergraduate students, a further degree. Shown next to their name in the alumni list. Leave empty if unknown.",
+          "fields": [
+            {
+              "key": "role",
+              "label": "Job title / degree",
+              "type": "string",
+              "default": "",
+              "required": true
+            },
+            {
+              "key": "organization",
+              "label": "Employer / institution",
+              "type": "string",
+              "default": "",
+              "required": true
+            }
+          ]
+        },
+        {
           "key": "research",
           "label": "Research areas",
           "type": "strings",

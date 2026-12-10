@@ -52,6 +52,43 @@ class ProfileEditorTests(unittest.TestCase):
         with self.assertRaises(Conflict):
             self.store.save({"slug": data["slug"], "data": data, "revision": result["revision"]})
 
+    def test_first_job_can_be_added_edited_and_removed_from_existing_profile(self):
+        # Older records have no outcome field; saving unrelated details keeps it absent.
+        data = self.sample()
+        data.pop("first_job")
+        self.store.save({"slug": data["slug"], "data": data, "revision": None})
+        opened = self.store.get(data["slug"])
+        self.store.save({"slug": data["slug"], "revision": opened["revision"], "data": {"location": "Toronto"}})
+        path = self.root / "content/people/jane-doe.md"
+        self.assertNotIn("first_job", tomllib.loads(FRONT_MATTER.match(path.read_text())[1]))
+
+        field = next(f for f in self.store.schema()["schema"]["fields"] if f["key"] == "first_job")
+        self.assertEqual(field["type"], "object")
+        self.assertEqual(self.store.schema()["defaults"]["first_job"], {})
+        outcome = {"role": 'Researcher "A"', "organization": "Example & Partners"}
+        for value in (outcome, outcome | {"role": "Research Fellow"}, {}):
+            with self.subTest(outcome=value):
+                opened = self.store.get(data["slug"])
+                self.store.save({"slug": data["slug"], "revision": opened["revision"],
+                                 "data": {"first_job": value}})
+                saved = self.store.get(data["slug"])["data"]
+                self.assertEqual(saved["first_job"], value)
+                self.assertEqual(saved["status"], "current")
+                self.assertEqual(saved["name"], data["name"])
+
+    def test_invalid_first_jobs_cannot_be_saved(self):
+        job = {"role": "Researcher", "organization": "Example Lab"}
+        invalid = ["Researcher at Example Lab", [job], False, 0,
+                   {"role": "Researcher"}, {"organization": "Example Lab"},
+                   job | {"role": "   "}, job | {"organization": ""},
+                   job | {"role": 42}, job | {"organization": []}]
+        for index, outcome in enumerate(invalid):
+            slug = f"invalid-job-{index}"
+            with self.subTest(outcome=outcome):
+                with self.assertRaisesRegex(ValueError, "first_job"):
+                    self.store.save({"slug": slug, "data": self.sample(slug) | {"first_job": outcome}})
+                self.assertFalse((self.root / "content/people" / f"{slug}.md").exists())
+
     def test_invalid_role_dates_links_and_paths_cannot_be_saved(self):
         for update in [{"role": "Unsupported degree"}, {"status": "unknown"},
                        {"end_date": "2026-02-30"}, {"start_date": "2026-13"},

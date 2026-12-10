@@ -21,6 +21,10 @@
     {{- else if eq .seed "year" -}}{{- $value = now.Year -}}
     {{- end -}}
     {{- $line := dict .key $value | transform.Remarshal "toml" -}}
+    {{- if and (eq .type "object") (not $value) -}}
+      {{/* Keep optional empty objects inline so later fields stay top-level and editor updates remain lossless. */}}
+      {{- $line = printf "%s = {}\n" .key -}}
+    {{- end -}}
     {{- $result = printf "%s%s" $result $line -}}
   {{- end -}}
 {{- end -}}

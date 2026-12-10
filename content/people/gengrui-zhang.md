@@ -3,6 +3,7 @@
 # End year source: https://www.concordia.ca/faculty/gengrui-zhang.html
 name = "Gengrui Zhang"
 slug = "gengrui-zhang"
+first_job = { role = "Assistant Professor", organization = "Concordia University" }
 role = "PhD Student"
 status = "alumni"
 location = "MSRG alumnus"
