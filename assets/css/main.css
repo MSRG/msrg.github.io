@@ -1314,7 +1314,10 @@ button:disabled { cursor: default; opacity: 0.6; }
 }
 
 .research-stats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
-.research-stats li { margin: 0; padding: 0.3rem 0.85rem; border-radius: 999px; background: var(--area-tint); color: var(--area-ink); }
+.research-stats li { margin: 0; }
+.research-stats a { display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px; background: var(--area-tint); color: var(--area-ink); text-decoration: none; }
+.research-stats a:hover,
+.research-stats a:focus-visible { background: var(--area-accent); color: #ffffff; }
 .research-stats strong { font-size: 1.1em; }
 
 .research-section-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; }

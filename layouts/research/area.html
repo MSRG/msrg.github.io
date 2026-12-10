@@ -5,6 +5,7 @@
   {{ $publications := where (site.GetPage "/publications").RegularPages "Params.research" "intersect" (slice $slug) }}
   {{ $listedPublications := first 6 (sort $publications "Params.year" "desc") }}
   {{ $datasets := where (site.GetPage "/data-sets").RegularPages "Params.research" "intersect" (slice $slug) }}
+  {{ $allPublications := printf "%s?%s" ("/publications/" | relURL) (querify "research" $slug) }}
   {{ $outcomes := slice }}
   {{ range $publications.GroupByParam "year" "desc" }}
     {{ range .Pages.ByTitle }}
@@ -33,9 +34,9 @@
               </div>
             {{ end }}
             <ul class="research-stats">
-              <li><strong>{{ len $people }}</strong> {{ if eq (len $people) 1 }}researcher{{ else }}researchers{{ end }} in this area</li>
-              <li><strong>{{ len $publications }}</strong> {{ if eq (len $publications) 1 }}publication{{ else }}publications{{ end }}</li>
-              {{ with $datasets }}<li><strong>{{ len . }}</strong> {{ if eq (len .) 1 }}data set{{ else }}data sets{{ end }}</li>{{ end }}
+              <li><a href="#people"><strong>{{ len $people }}</strong> {{ if eq (len $people) 1 }}researcher{{ else }}researchers{{ end }} in this area</a></li>
+              <li><a href="{{ $allPublications }}"><strong>{{ len $publications }}</strong> {{ if eq (len $publications) 1 }}publication{{ else }}publications{{ end }}</a></li>
+              {{ with $datasets }}<li><a href="#outcomes"><strong>{{ len . }}</strong> {{ if eq (len .) 1 }}data set{{ else }}data sets{{ end }}</a></li>{{ end }}
             </ul>
             {{ if .Params.show_section_links }}
               <p class="research-section-links"><a href="#outcomes">Outcomes</a> <a href="#publications">Publications</a> <a href="#people">People</a></p>
@@ -97,7 +98,7 @@
             <p class="muted">No publications are listed for this research area yet.</p>
           {{ end }}
         </div>
-        <p class="content-actions"><a class="button" href="{{ printf "%s?%s" ("/publications/" | relURL) (querify "research" $slug) }}">Browse all publications in this area</a></p>
+        <p class="content-actions"><a class="button" href="{{ $allPublications }}">Browse all publications in this area</a></p>
       </div>
     </section>
 
