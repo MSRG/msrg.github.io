@@ -82,19 +82,19 @@ Alumni lists show only the end year, but saved dates remain public in the reposi
 Once you're an alumni, remove your start date from your profile if you prefer not 
 to share that.
 
-Under **Alumni outcome**, optionally add **First job after graduation** with the
-confirmed job title and employer or institution after the degree represented by
-this profile. Add a public **First-job source URL** when available, or record member
-confirmation in a source comment or the PR. Verify the first role after that degree;
-a current employer, later degree, or end of a visiting appointment does not establish it.
+Under **Alumni outcome**, optionally add **First job after MSRG** with the
+confirmed job title and employer or institution. For students, this is the first
+job after the degree represented by this profile; a later degree is not a job.
+A current employer alone does not establish the first job. Mention your source in
+the PR; maintainers keep it as a comment in the profile file.
 Leave unknown outcomes absent. Use **Remove item** to clear an outcome.
 
-This historical job appears only in the alumni list, including when an end date
-automatically moves a member there. Keep it when later employment changes.
+This historical job appears after the name in the alumni list, including when an
+end date automatically moves a member there. Keep it when later employment changes.
 For file edits, use the optional `first_job` inline object in the existing
-`content/people/<identifier>.md`: `role` and `organization` are required when
-present; `source_url` is an optional HTTP(S) evidence link. Omit `first_job` or use
-`first_job = {}` when unknown. The editor and content checks use the shared schema.
+`content/people/<identifier>.md`, with the required `role` and `organization`.
+Omit `first_job` or use `first_job = {}` when unknown. The editor and content
+checks use the shared schema.
 
 ### Add or edit publications
 

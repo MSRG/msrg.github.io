@@ -152,11 +152,12 @@
         },
         {
           "key": "first_job",
-          "label": "First job after graduation",
+          "label": "First job after MSRG",
+          "add_label": "Add first job after MSRG",
           "type": "object",
           "default": {},
           "section": "Alumni outcome",
-          "help": "Optional: the confirmed first professional role after the degree represented by this profile. Shown only in the alumni list, including after a scheduled transition. Keep this historical job when later employment changes. Leave absent if unknown or this profile does not represent a completed degree; remove the item to clear it.",
+          "help": "Optional: the confirmed first job this person took after leaving MSRG; for students, the first job after completing the degree on this profile (a further degree is not a job). Shown next to the name in the alumni list, including after a scheduled transition. Keep this historical job when later employment changes; a current employer alone does not establish it. Mention your source in the pull request. Leave absent if unknown; remove the item to clear it.",
           "fields": [
             {
               "key": "role",
@@ -171,14 +172,6 @@
               "type": "string",
               "default": "",
               "required": true
-            },
-            {
-              "key": "source_url",
-              "label": "First-job source URL",
-              "type": "string",
-              "default": "",
-              "format": "url",
-              "help": "Optional public evidence confirming this was the first job after the relevant degree. Shown as a Source link. Otherwise record member confirmation in a source comment or pull request; a current employer alone is not evidence."
             }
           ]
         },

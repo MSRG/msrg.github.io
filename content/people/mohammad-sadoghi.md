@@ -14,5 +14,6 @@ homepage = "https://expolab.org/"
 end_date = "2013"
 # First-job sources checked 2026-10-22: the interview below places IBM
 # after his Toronto PhD; https://expolab.org/#bio confirms the title and lab.
-first_job = { role = "Research Staff Member", organization = "IBM T.J. Watson Research Center", source_url = "https://cs.ucdavis.edu/news/computer-scientists-new-book-explores-philosophy-ethics-age-ai" }
+# First-job source: https://cs.ucdavis.edu/news/computer-scientists-new-book-explores-philosophy-ethics-age-ai
+first_job = { role = "Research Staff Member", organization = "IBM T.J. Watson Research Center" }
 +++

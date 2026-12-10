@@ -3,7 +3,8 @@ name = "Young Yoon"
 slug = "young-yoon"
 # First-job source checked 2026-10-22: Toronto PhD 2013, then Samsung 2013-2015.
 # The university biography and linked CV distinguish earlier internships/co-op.
-first_job = { role = "Senior Engineer", organization = "Samsung Electronics", source_url = "https://apl.hongik.ac.kr/professor" }
+# First-job source: https://apl.hongik.ac.kr/professor
+first_job = { role = "Senior Engineer", organization = "Samsung Electronics" }
 role = "PhD Student"
 status = "alumni"
 start_date = "2008-09"

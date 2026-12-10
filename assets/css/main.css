@@ -1918,9 +1918,12 @@ button:disabled { cursor: default; opacity: 0.6; }
   gap: 0.3rem;
 }
 
+/* The outcome follows the links; on narrow screens it wraps just below the name. */
+.alumni-list li:has(.alumni-outcome) {
+  row-gap: 0.25rem;
+}
+
 .alumni-outcome {
-  flex-basis: 100%;
-  margin: -0.35rem 0 0;
   font-size: 0.9rem;
   overflow-wrap: anywhere;
 }

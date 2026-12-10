@@ -8,7 +8,8 @@ slug = "alexander-erben"
 # Degree source: https://mediatum.ub.tum.de/doc/1735326/6jrq4w9me048der851kxauc01.Alexander%20Erben.pdf
 # The 2023 IBM visit was a student secondment, not a post-PhD job:
 # https://www.cloudstars.eu/img/posts/Newsletter_4_November2023.pdf
-first_job = { role = "Staff Researcher", organization = "Epoch AI", source_url = "https://orcid.org/0000-0002-0153-7251" }
+# First-job source: https://orcid.org/0000-0002-0153-7251
+first_job = { role = "Staff Researcher", organization = "Epoch AI" }
 role = "PhD Student"
 status = "alumni"
 location = "MSRG alumnus"

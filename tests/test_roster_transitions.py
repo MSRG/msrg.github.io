@@ -48,8 +48,7 @@ class RosterTransitionTests(unittest.TestCase):
         cls.add_member("leap", "PhD Student", "current", "2028-02")
         # Synthetic outcomes stay in this disposable site, never in real member data.
         cls.outcome = {"role": "Researcher <script>alert(1)</script>",
-                       "organization": "Research & Development",
-                       "source_url": "https://example.org/career?degree=phd&role=first"}
+                       "organization": "Research & Development"}
         for slug, outcome in (("regular", cls.outcome), ("visitor-0", cls.outcome),
                               ("manual-visitor", {"role": "Engineer", "organization": "Example Lab"}),
                               ("manual", {})):
@@ -194,21 +193,25 @@ class RosterTransitionTests(unittest.TestCase):
         before, research_before = self.build("2026-09-01T03:59:59Z")
         after, research_after = self.build("2026-09-01T04:00:00Z")
         for html in (research_before, research_after):
-            self.assertNotIn('class="alumni-outcome"', html)
+            self.assertNotIn("alumni-outcome", html)
+            self.assertNotIn("alumni-intro", html)
         for slug in ("regular", "visitor-0"):
             card = re.search(rf'<article\b[^>]*id="member-test-{slug}".*?</article>', before, re.S)[0]
-            self.assertNotIn("First job after graduation", card)
+            self.assertNotIn("alumni-outcome", card)
             row = re.search(rf'<li\b[^>]*id="member-test-{slug}".*?</li>', after, re.S)[0]
-            self.assertIn("First job after graduation:", row)
-            self.assertIn(self.outcome["role"], unescape(row))
-            self.assertIn(self.outcome["organization"], unescape(row))
+            # The outcome shares the name's line: no visible label or source link,
+            # but screen readers still hear what the arrow means.
+            self.assertIn(f'{self.outcome["role"]}, {self.outcome["organization"]}', unescape(row))
+            self.assertIn('<span class="sr-only">First job after MSRG: </span>', row)
+            self.assertNotIn("First job after graduation", row)
+            self.assertNotIn(">Source</a>", row)
             self.assertNotIn("<script>", row)
-            self.assertIn(f'href="{self.outcome["source_url"]}"', unescape(row))
-            self.assertIn(f"Source for test-{slug}'s first job after graduation", unescape(row))
             self.assertIn("(2026)", row)
         for html, visitor_active in ((before, True), (after, False)):
+            # One remark above the lists explains the arrow instead of a label on every row.
+            self.assertEqual(html.count('class="alumni-intro"'), 1)
             row = re.search(r'<li\b[^>]*id="member-test-manual-visitor".*?</li>', html, re.S)[0]
-            self.assertIn("Engineer at Example Lab", row)
+            self.assertIn("Engineer, Example Lab", row)
             self.assertNotIn(">Source</a>", row)
             self.assertIn("Visiting researcher", row)
             self.assertIn("Award: Research award", row)

@@ -5,7 +5,8 @@ name = "Gengrui Zhang"
 slug = "gengrui-zhang"
 # First-job CV checked 2026-10-22: Toronto PhD 2019-2024, Concordia from 2024.
 # https://www.gengruizhang.com/ corroborates the transition after his PhD.
-first_job = { role = "Assistant Professor", organization = "Concordia University", source_url = "https://static.wixstatic.com/ugd/eb7095_44d27e00255b41fa9b786fc335c1662b.pdf" }
+# First-job source: https://static.wixstatic.com/ugd/eb7095_44d27e00255b41fa9b786fc335c1662b.pdf
+first_job = { role = "Assistant Professor", organization = "Concordia University" }
 role = "PhD Student"
 status = "alumni"
 location = "MSRG alumnus"

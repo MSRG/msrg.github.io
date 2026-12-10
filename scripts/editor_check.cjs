@@ -53,10 +53,9 @@ let browser;
   await page.getByLabel('Award name').fill('Example award');
   await page.getByLabel('Award page *', { exact: true }).fill('https://example.org/award');
   const firstJob = page.locator('#field-first_job');
-  const addFirstJob = firstJob.getByRole('button', { name: 'Add first job after graduation', exact: true });
+  const addFirstJob = firstJob.getByRole('button', { name: 'Add first job after MSRG', exact: true });
   const jobTitle = firstJob.getByLabel('Job title *', { exact: true });
   const employer = firstJob.getByLabel('Employer / institution *', { exact: true });
-  const sourceURL = firstJob.getByLabel('First-job source URL', { exact: true });
   const removeFirstJob = firstJob.getByRole('button', { name: 'Remove item', exact: true });
   assert.equal(await addFirstJob.getAttribute('aria-describedby'), 'first_job-help');
   assert.match(await addFirstJob.evaluate(element => document.getElementById(element.getAttribute('aria-describedby')).textContent), /Keep this historical job/);
@@ -66,8 +65,6 @@ let browser;
   await page.keyboard.type('Researcher'); await page.keyboard.press('Tab');
   await assertFocused(employer, 'Tab reaches Employer');
   await page.keyboard.type('Example Lab'); await page.keyboard.press('Tab');
-  await assertFocused(sourceURL, 'Tab reaches Source');
-  await page.keyboard.type('https://example.org/biography'); await page.keyboard.press('Tab');
   await assertFocused(removeFirstJob, 'Tab reaches Remove item');
   async function addItem(key, value) {
     await page.locator('#' + key).fill(value);
@@ -118,8 +115,7 @@ let browser;
   assert.equal(await firstJob.getByLabel('Job title *', { exact: true }).inputValue(), 'Researcher');
   assert.equal(await addFirstJob.isVisible(), false);
   const savedProfile = await (await page.request.get(base + '/api/profiles/jane-doe')).json();
-  assert.deepEqual(savedProfile.data.first_job,
-    { role: 'Researcher', organization: 'Example Lab', source_url: 'https://example.org/biography' });
+  assert.deepEqual(savedProfile.data.first_job, { role: 'Researcher', organization: 'Example Lab' });
   // Reload without moving focus to the reload button; saved rows must not take focus.
   const titleId = await jobTitle.getAttribute('id');
   await page.locator('#preview').focus();
@@ -127,7 +123,6 @@ let browser;
   await page.waitForFunction(id => !document.getElementById(id) && !document.querySelector('#save').disabled, titleId);
   await assertFocused(page.locator('#preview'), 'Loading existing rows preserves focus outside the form');
   await firstJob.getByLabel('Job title *', { exact: true }).fill('Research Fellow');
-  await firstJob.getByLabel('First-job source URL', { exact: true }).fill('');
   await save();
   assert.equal(await firstJob.getByLabel('Job title *', { exact: true }).inputValue(), 'Research Fellow');
   await removeFirstJob.focus(); await page.keyboard.press('Space');

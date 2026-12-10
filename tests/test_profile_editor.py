@@ -65,9 +65,8 @@ class ProfileEditorTests(unittest.TestCase):
         field = next(f for f in self.store.schema()["schema"]["fields"] if f["key"] == "first_job")
         self.assertEqual(field["type"], "object")
         self.assertEqual(self.store.schema()["defaults"]["first_job"], {})
-        outcome = {"role": 'Researcher "A"', "organization": "Example & Partners",
-                   "source_url": "https://example.org/biography?degree=phd&job=first"}
-        for value in (outcome, outcome | {"role": "Research Fellow", "source_url": ""}, {}):
+        outcome = {"role": 'Researcher "A"', "organization": "Example & Partners"}
+        for value in (outcome, outcome | {"role": "Research Fellow"}, {}):
             with self.subTest(outcome=value):
                 opened = self.store.get(data["slug"])
                 self.store.save({"slug": data["slug"], "revision": opened["revision"],
@@ -82,12 +81,7 @@ class ProfileEditorTests(unittest.TestCase):
         invalid = ["Researcher at Example Lab", [job], False, 0,
                    {"role": "Researcher"}, {"organization": "Example Lab"},
                    job | {"role": "   "}, job | {"organization": ""},
-                   job | {"role": 42}, job | {"organization": []},
-                   {"source_url": "https://example.org/"},
-                   job | {"source_url": ["https://example.org/"]},
-                   job | {"source_url": "javascript:alert(1)"},
-                   job | {"source_url": "//example.org/"},
-                   job | {"source_url": "https://example.org/a b"}]
+                   job | {"role": 42}, job | {"organization": []}]
         for index, outcome in enumerate(invalid):
             slug = f"invalid-job-{index}"
             with self.subTest(outcome=outcome):
