@@ -1,5 +1,6 @@
 +++
 title = "SLA-driven business process management in SOA"
+slug = "sla-driven-business-process-management-in-soa-2009"
 year = 2009
 authors = ["Vinod Muthusamy", "Hans-Arno Jacobsen", "Tony Chau", "Allen Chan", "Phil Coulthard"]
 venue = "Proceedings of the 2009 Conference of the Center for Advanced Studies on Collaborative Research - CASCON '09"
