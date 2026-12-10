@@ -1,7 +1,8 @@
 +++
 name = "Sofia Tijanic"
 slug = "sofia-tijanic"
-role = "MSc Student"
+# MASc confirmed by the site maintainer from the LinkedIn profile below, 2026-12-10.
+role = "MASc Student"
 status = "alumni"
 start_date = "2022"
 end_date = "2024"
