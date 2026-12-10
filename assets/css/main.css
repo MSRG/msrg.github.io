@@ -1049,6 +1049,29 @@ a.chip {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* Only member groups use the denser grid; keep room for names and contact links. */
+.card-grid.people-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 36rem) {
+  .card-grid.people-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 54rem) {
+  .card-grid.people-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 70rem) {
+  .card-grid.people-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .accent-copper {
   border-top: 4px solid var(--copper);
 }
@@ -1074,8 +1097,10 @@ a.chip {
 }
 
 .person-card-portrait {
-  width: 100%;
+  width: min(12rem, calc(100% - 2rem));
   aspect-ratio: 1 / 1;
+  margin: 1rem auto 0;
+  border-radius: 0.85rem;
   overflow: hidden;
   background: linear-gradient(135deg, var(--primary), var(--accent));
   flex-shrink: 0;
@@ -1113,8 +1138,22 @@ a.chip {
 }
 
 .person-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   padding: 1rem;
   flex: 1;
+}
+
+.person-card-body > h3,
+.person-card-body > p {
+  margin: 0;
+}
+
+.person-card-body > .profile-links {
+  gap: 0.375rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
 }
 
 .avatar-fallback,
