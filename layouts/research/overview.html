@@ -1,5 +1,5 @@
 {{ define "main" }}
-  <section class="page-hero scroll-section">
+  <section class="page-hero">
     <div class="site-shell">
       <h1>{{ .Title }}</h1>
     </div>
@@ -8,7 +8,7 @@
   <section class="page-section page-section-alt">
     <div class="site-shell card-grid card-grid-wide">
       {{ range .Pages.ByWeight }}
-        <article class="card accent-{{ .Params.accent }} scroll-section">
+        <article class="card accent-{{ .Params.accent }}">
           <p class="card-kicker">Research area</p>
           <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
           {{ with .Params.question }}<p class="card-question">{{ . }}</p>{{ end }}

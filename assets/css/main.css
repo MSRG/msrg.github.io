@@ -27,40 +27,13 @@ html {
   scroll-behavior: smooth;
 }
 
-html.js.snap-page {
-  scroll-snap-type: y proximity;
-  scroll-padding-top: var(--sticky-header-offset);
-}
-
-.kind-home main > section,
-.snap-page .scroll-section,
-.snap-page .site-footer {
-  scroll-snap-align: start;
-}
-
-html.snap-page .scroll-section {
-  scroll-margin-top: 0;
-}
-
-/* Tall roster sections otherwise snap at their bottom edge as well as their top.
-   Use a small, stationary target at each section start, separate from sticky headings. */
-.snap-page .section-people .scroll-section,
-.snap-page .research-area .scroll-section {
-  scroll-snap-align: none;
-}
-
-.snap-page .section-people .scroll-section::before,
-.snap-page .research-area .scroll-section::before {
-  content: "";
-  display: block;
-  height: 1px;
-  margin-bottom: -1px;
-  scroll-snap-align: start;
-  pointer-events: none;
-}
-
 main [id] {
   scroll-margin-top: 10rem;
+}
+
+/* A linked page section starts right below the sticky header. */
+main .page-section[id] {
+  scroll-margin-top: var(--sticky-header-offset);
 }
 
 body {
@@ -1001,16 +974,6 @@ a.chip {
 .research-area .page-hero {
   position: relative;
   padding-top: 1.25rem;
-}
-
-/* Anchor the opening snap stop before the padding, so loading or returning to
-   the top preserves the same space beneath the navigation. */
-.snap-page .research-area .page-hero.scroll-section::before {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  margin-bottom: 0;
 }
 
 .page-intro p:last-child {
@@ -2028,10 +1991,6 @@ button:disabled { cursor: default; opacity: 0.6; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js.snap-page {
-    scroll-snap-type: none;
-  }
-
   .js .hero-home-overlay {
     position: relative;
     top: auto;
