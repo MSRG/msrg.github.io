@@ -28,7 +28,8 @@ inputs = [
 ]
 
 [tasks.build]
-cmd = "hugo --gc --minify --panicOnWarning"
+# --printPathWarnings reports two pages sharing one address; --panicOnWarning makes that fail.
+cmd = "hugo --gc --minify --panicOnWarning --printPathWarnings"
 depends-on = ["_task-context"]
 inputs = [
   "content/**", "layouts/**", "assets/**", "static/**", "data/**", "archetypes/**",
