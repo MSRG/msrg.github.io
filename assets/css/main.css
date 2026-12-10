@@ -1282,6 +1282,107 @@ button:disabled { cursor: default; opacity: 0.6; }
 .research-diagrams img { display: block; width: 100%; height: auto; }
 .research-diagrams figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; }
 
+/* Research area colour: each area page uses its `accent` (copper, teal, navy, sage).
+   Text uses the darker -ink shades so it keeps at least 4.5:1 contrast. */
+.research-area {
+  --area-accent: var(--primary);
+  --area-ink: var(--primary);
+  --area-tint: #e9eef7;
+  /* Stages of the RCA research vision, shared with its diagrams. */
+  --observe: #2f6db5; --observe-ink: #1f4f87; --observe-tint: #e9f1fb;
+  --detect: #c98500; --detect-ink: #7d5300; --detect-tint: #fdf4de;
+  --diagnose: #c8433a; --diagnose-ink: #9b2f28; --diagnose-tint: #fbeae8;
+  --respond: #23746e; --respond-ink: #17524e; --respond-tint: #e3f2ef;
+  --evaluate: #6d4fb0; --evaluate-ink: #4f3787; --evaluate-tint: #f0ebfa;
+}
+
+.research-area.area-teal { --area-accent: var(--teal); --area-ink: #17524e; --area-tint: #e3f2ef; }
+.research-area.area-copper { --area-accent: var(--copper); --area-ink: #7a4a28; --area-tint: #f6ece3; }
+.research-area.area-sage { --area-accent: var(--sage); --area-ink: #3e5737; --area-tint: #eaf1e7; }
+
+.research-area .page-hero .eyebrow,
+.research-area .page-question { color: var(--area-ink); }
+.research-area .page-question { border-left-color: var(--area-accent); }
+
+.research-hero-body { display: grid; gap: 1.5rem 3rem; }
+.research-hero-art { display: none; margin: 0; }
+.research-hero-art img { display: block; width: 100%; height: auto; }
+
+@media (min-width: 64rem) {
+  .research-hero-body.has-art { grid-template-columns: minmax(0, 1fr) clamp(18rem, 32vw, 27rem); align-items: center; }
+  .research-hero-body.has-art .research-hero-art { display: block; }
+}
+
+.research-stats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.research-stats li { margin: 0; padding: 0.3rem 0.85rem; border-radius: 999px; background: var(--area-tint); color: var(--area-ink); }
+.research-stats strong { font-size: 1.1em; }
+
+.research-section-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; }
+.research-section-links a { padding: 0.25rem 0.95rem; border: 2px solid var(--area-accent); border-radius: 999px; color: var(--area-ink); font-weight: 600; text-decoration: none; }
+.research-section-links a:hover,
+.research-section-links a:focus-visible { background: var(--area-accent); color: #ffffff; }
+
+.research-area .prose h2::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 4px;
+  margin-top: 0.45rem;
+  border-radius: 2px;
+  background: var(--stage, var(--area-accent));
+}
+
+.research-area #outcomes .card { border-top: 4px solid var(--area-accent); }
+
+/* Optional stage label above a heading: <p class="stage-label stage-detect">Detect</p> */
+.research-area .stage-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2.4rem 0 0;
+  color: var(--stage-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.research-area .stage-label::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--stage);
+  box-shadow: 0 0 0 4px var(--stage-tint);
+}
+.research-area .prose .stage-label + h2 { margin-top: 0.3rem; }
+.stage-observe, .stage-observe + h2 { --stage: var(--observe); --stage-ink: var(--observe-ink); --stage-tint: var(--observe-tint); }
+.stage-detect, .stage-detect + h2 { --stage: var(--detect); --stage-ink: var(--detect-ink); --stage-tint: var(--detect-tint); }
+.stage-diagnose, .stage-diagnose + h2 { --stage: var(--diagnose); --stage-ink: var(--diagnose-ink); --stage-tint: var(--diagnose-tint); }
+.stage-respond, .stage-respond + h2 { --stage: var(--respond); --stage-ink: var(--respond-ink); --stage-tint: var(--respond-tint); }
+.stage-evaluate, .stage-evaluate + h2 { --stage: var(--evaluate); --stage-ink: var(--evaluate-ink); --stage-tint: var(--evaluate-tint); }
+
+/* A Markdown list wrapped in <div class="research-directions"> becomes coloured tiles. */
+.research-area .research-directions ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+.research-area .research-directions li {
+  margin: 0;
+  padding: 0.85rem 1rem 0.85rem 1.1rem;
+  border-left: 5px solid var(--stage);
+  border-radius: 0.8rem;
+  background: var(--stage-tint);
+}
+.research-directions li:nth-child(5n + 1) { --stage: var(--observe); --stage-tint: var(--observe-tint); }
+.research-directions li:nth-child(5n + 2) { --stage: var(--diagnose); --stage-tint: var(--diagnose-tint); }
+.research-directions li:nth-child(5n + 3) { --stage: var(--respond); --stage-tint: var(--respond-tint); }
+.research-directions li:nth-child(5n + 4) { --stage: var(--evaluate); --stage-tint: var(--evaluate-tint); }
+.research-directions li:nth-child(5n) { --stage: var(--detect); --stage-tint: var(--detect-tint); }
+
 /* Long display equations scroll within their panel, including on phones. */
 .math-block {
   max-width: 100%;

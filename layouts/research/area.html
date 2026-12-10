@@ -15,29 +15,36 @@
     {{ end }}
   {{ end }}
 
-  <article class="research-area">
+  <article class="research-area{{ with .Params.accent }} area-{{ . }}{{ end }}">
     <section class="page-hero scroll-section">
       <div class="site-shell">
         <p class="eyebrow">Research area</p>
         <h1>{{ .Title }}</h1>
-        {{ with .Params.question }}<p class="page-question">{{ . }}</p>{{ end }}
-        <div class="page-intro">{{ .Params.blurb | markdownify }}</div>
-        {{ with .Params.acknowledgement }}
-          <p>{{ . }}</p>
-          <div class="research-support-logos">
-            {{ range $.Params.supporters }}
-              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><img src="{{ .logo | relURL }}" alt="{{ .name }}" width="{{ .width }}" height="{{ .height }}"></a>
+        <div class="research-hero-body{{ if .Params.hero_art }} has-art{{ end }}">
+          <div class="research-hero-text">
+            {{ with .Params.question }}<p class="page-question">{{ . }}</p>{{ end }}
+            <div class="page-intro">{{ .Params.blurb | markdownify }}</div>
+            {{ with .Params.acknowledgement }}
+              <p>{{ . }}</p>
+              <div class="research-support-logos">
+                {{ range $.Params.supporters }}
+                  <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><img src="{{ .logo | relURL }}" alt="{{ .name }}" width="{{ .width }}" height="{{ .height }}"></a>
+                {{ end }}
+              </div>
+            {{ end }}
+            <ul class="research-stats">
+              <li><strong>{{ len $people }}</strong> {{ if eq (len $people) 1 }}researcher{{ else }}researchers{{ end }} in this area</li>
+              <li><strong>{{ len $publications }}</strong> {{ if eq (len $publications) 1 }}publication{{ else }}publications{{ end }}</li>
+              {{ with $datasets }}<li><strong>{{ len . }}</strong> {{ if eq (len .) 1 }}data set{{ else }}data sets{{ end }}</li>{{ end }}
+            </ul>
+            {{ if .Params.show_section_links }}
+              <p class="research-section-links"><a href="#outcomes">Outcomes</a> <a href="#publications">Publications</a> <a href="#people">People</a></p>
             {{ end }}
           </div>
-        {{ end }}
-        <p class="page-summary">
-          {{ len $people }} {{ if eq (len $people) 1 }}researcher{{ else }}researchers{{ end }} in this area
-          · {{ len $publications }} {{ if eq (len $publications) 1 }}publication{{ else }}publications{{ end }}
-          · {{ len $datasets }} {{ if eq (len $datasets) 1 }}data set{{ else }}data sets{{ end }}
-        </p>
-        {{ if .Params.show_section_links }}
-          <p><a href="#outcomes">Outcomes</a> · <a href="#publications">Publications</a> · <a href="#people">People</a></p>
-        {{ end }}
+          {{ with .Params.hero_art }}
+            <figure class="research-hero-art"><img src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}"></figure>
+          {{ end }}
+        </div>
       </div>
     </section>
 
