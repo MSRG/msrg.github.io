@@ -13,4 +13,6 @@ linkedin = "https://www.linkedin.com/in/jana-vatter/"
 end_date = "2026-10"
 scholar = "https://scholar.google.com/citations?user=rHSR_fwAAAAJ&hl=de"
 researchgate = "https://www.researchgate.net/scientific-contributions/Jana-Vatter-2251660107"
+# First job confirmed by the site maintainer from the LinkedIn profile above, 2026-12-10.
+first_job = { role = "Postdoctoral Researcher", organization = "KTH Royal Institute of Technology" }
 +++

@@ -11,4 +11,6 @@ portrait = "/images/people/nikolai-merkel.jpg"
 homepage = "https://www.cs.cit.tum.de/dis/alumni/nikolai-merkel/"
 linkedin = "https://www.linkedin.com/in/nikolai-merkel-0a4427b7/"
 end_date = "2025-07"
+# First job confirmed by the site maintainer from the LinkedIn profile above, 2026-12-10.
+first_job = { role = "Postdoctoral Researcher", organization = "Berlin Institute for the Foundations of Learning and Data (BIFOLD)" }
 +++
