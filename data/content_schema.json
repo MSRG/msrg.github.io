@@ -157,7 +157,7 @@
           "type": "object",
           "default": {},
           "section": "Alumni outcome",
-          "help": "Optional: the confirmed first job this person took after leaving MSRG; for students, the first job after completing the degree on this profile (a further degree is not a job). Shown next to the name in the alumni list, including after a scheduled transition. Keep this historical job when later employment changes; a current employer alone does not establish it. Mention your source in the pull request. Leave absent if unknown; remove the item to clear it.",
+          "help": "Optional: the confirmed first job this person took after leaving MSRG; for students, the first job after completing the degree on this profile (a further degree is not a job). Shown next to the name in the alumni list, including after a scheduled transition. Keep this historical job when later employment changes; a current employer alone does not establish it. Leave absent if unknown; remove the item to clear it.",
           "fields": [
             {
               "key": "role",
