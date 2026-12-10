@@ -28,7 +28,7 @@
         <h2>Former members</h2>
         {{ $outcomes := 0 }}
         {{ range $alumni }}{{ with .Params.first_job }}{{ $outcomes = add $outcomes 1 }}{{ end }}{{ end }}
-        {{ if $outcomes }}<p class="alumni-intro">Where known, the arrow (→) shows the first job each member took after leaving MSRG.</p>{{ end }}
+        {{ if $outcomes }}<p class="alumni-intro">The arrow (→) shows the first job a member took after leaving MSRG.</p>{{ end }}
       </div>
 
       {{ range hugo.Data.content_schema.types.people.groups }}
