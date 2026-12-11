@@ -136,6 +136,10 @@ let browser;
   const clearedProfile = await (await page.request.get(base + '/api/profiles/jane-doe')).json();
   assert.deepEqual(clearedProfile.data.first_job, {});
   console.log('Next step keyboard focus, tab order, help, reload, create, edit, and remove passed');
+  await chooseEntry('');
+  await page.waitForFunction(() => !document.querySelector('#save').disabled && document.querySelector('#save').textContent === 'Create');
+  assert.deepEqual(await page.locator('#interests-suggestions option').evaluateAll(options => options.map(option => option.value)),
+    ['Quantum Computing'], 'Newly saved specialities are immediately suggested for the next member');
 
   await choose('personal');
   console.log('Personal page form loaded');
@@ -264,8 +268,6 @@ let browser;
   await pasteItems('authors', 'John Doe\r\n\r\nDoe, Alex');
   assert.deepEqual(await items('authors'), ['J. Doe', 'John Doe', 'Doe, Alex'], 'Pasted author order and commas are preserved');
   await page.locator('#authors').fill('External Author');
-  await addItem('tags', 'quantum');
-  await page.locator('#tags').fill('systems');
   await page.locator('#venue').fill('Example Conference');
   const publishedURL = page.getByLabel('Published / official URL', { exact: true });
   const preprintURL = page.getByLabel('Preprint URL', { exact: true });
@@ -351,14 +353,11 @@ let browser;
   assert.equal(await page.locator('#save').textContent(), 'Save changes');
   assert.equal(await publicationType.inputValue(), 'Journal Article');
   assert.deepEqual(await items('authors'), ['J. Doe', 'John Doe', 'Doe, Alex', 'External Author'], 'Saving includes unfinished input');
-  assert.deepEqual(await items('tags'), ['quantum', 'systems']);
   assert.equal(await page.locator('#record-slug').inputValue(), 'example-paper');
   await chooseEntry('');
   await page.waitForFunction(() => !document.querySelector('#save').disabled && document.querySelector('#save').textContent === 'Create');
   assert.equal(await outcomeRows.count(), 0, 'A new publication starts with no outcomes');
   assert.deepEqual(await items('authors'), [], 'New entry resets the list controls');
-  assert.deepEqual(await page.locator('#tags-suggestions option').evaluateAll(options => options.map(option => option.value)),
-    ['quantum', 'systems'], 'Newly saved tags are immediately available for the next entry');
   await page.locator('#title').fill('Example Paper');
   await addItem('authors', 'Another Author');
   await page.locator('#venue').fill('Another Conference');
@@ -388,7 +387,6 @@ let browser;
 
   await choose('publications');
   console.log('Publication form loaded');
-  assert.deepEqual(await page.locator('#tags-suggestions option').evaluateAll(options => options.map(option => option.value)), ['quantum', 'systems']);
   await page.evaluate(() => { window.outcomeFocusEvents = []; });
   await chooseEntry('example-paper');
   await page.waitForFunction(() => !document.querySelector('#save').disabled && document.querySelector('#title').value === 'Example Paper');

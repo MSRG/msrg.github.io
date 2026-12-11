@@ -738,14 +738,6 @@ a.chip {
   padding: 0.6rem 0.95rem;
 }
 
-.chip-muted {
-  border-color: rgba(30, 55, 101, 0.1);
-  background: #f2f6fc;
-  color: var(--muted);
-  min-height: auto;
-  padding: 0.35rem 0.7rem;
-}
-
 .profile-link,
 .filter-chip {
   min-height: 2.7rem;

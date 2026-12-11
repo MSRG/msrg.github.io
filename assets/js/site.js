@@ -119,11 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
       title.append(link);
       card.append(element("p", record.authors.join(" / "), "muted"), title,
         element("p", `${record.venue}, ${record.year} · ${record.type}`));
-      if (record.tags.length) {
-        const tags = element("div", undefined, "chip-row");
-        record.tags.forEach((tag) => tags.append(element("span", tag, "chip chip-muted")));
-        card.append(tags);
-      }
       return card;
     };
     const filterURL = (page = currentPage) => {
