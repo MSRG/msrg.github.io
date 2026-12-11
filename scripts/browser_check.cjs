@@ -314,27 +314,56 @@ let browser;
   await page.setViewportSize({ width: 390, height: 667 });
   await page.goto(base + '/people/');
   assert.equal(await page.locator('.person-card h3 a, .alumni-list li > span:first-child a').count(), 0, 'Member names must be plain text');
-  // Snap at group starts; oversized groups must not create bottom-edge stops.
-  const snapContext = await createContext();
-  const snapPage = await snapContext.newPage();
-  await snapPage.bringToFront();
+  // Pages scroll freely. Snapping to section starts used to move the page under a click and swallow it.
+  const scrollContext = await createContext();
+  const scrollPage = await scrollContext.newPage();
+  await scrollPage.bringToFront();
+  for (const route of ['/', '/people/', '/research/', '/data-sets/']) {
+    await scrollPage.goto(base + route);
+    assert.equal(await scrollPage.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), 'none', `${route}: pages must not snap while scrolling`);
+  }
   const rosterRoutes = ['/people/', '/research/quantum-computing-systems/', '/research/rca-aiops/', '/research/data-management/'];
-  report.scrollSnap = [];
-  // Compact desktop groups need a shorter viewport to exercise free scrolling.
-  for (const { width, height } of [{ width: 1440, height: 900 }, { width: 1440, height: 420 }, { width: 390, height: 900 }]) {
+  report.scrolling = [];
+  for (const { width, height } of [{ width: 1440, height: 900 }, { width: 390, height: 900 }]) {
     const viewportLabel = `${width}x${height}px`;
-    const checks = { width, height, headingChecks: 0, tallGroupChecks: 0, groupBottomChecks: 0 };
-    report.scrollSnap.push(checks);
-    await snapPage.setViewportSize({ width, height });
+    const checks = { width, height, groupStarts: 0, textClicks: 0, sectionLinks: 0 };
+    report.scrolling.push(checks);
+    await scrollPage.setViewportSize({ width, height });
     for (const route of rosterRoutes) {
       const label = `${route} at ${viewportLabel}`;
-      await snapPage.goto(base + route);
-      // Measure snap destinations independently of smooth-scroll animation timing.
-      await snapPage.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' });
-      await snapPage.evaluate(() => document.fonts.ready);
-      await snapPage.waitForTimeout(100);
+      const open = async url => {
+        await scrollPage.goto(url);
+        // Measure positions independently of smooth-scroll animation timing.
+        await scrollPage.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' });
+        await scrollPage.evaluate(() => document.fonts.ready);
+        await scrollPage.waitForTimeout(100);
+      };
+      const settle = async () => {
+        let previous = await scrollPage.evaluate(() => scrollY);
+        let stable = 0;
+        for (let attempt = 0; attempt < 30; attempt++) {
+          await scrollPage.waitForTimeout(100);
+          const current = await scrollPage.evaluate(() => scrollY);
+          stable = Math.abs(current - previous) < 0.25 ? stable + 1 : 0;
+          if (stable >= 3) return current;
+          previous = current;
+        }
+        throw new Error(`${label}: scroll position did not settle`);
+      };
+      // Scroll so the element starts 40px below the navigation, where snapping used to pull the page.
+      const placeBelowNavigation = async locator => {
+        const target = await locator.evaluate(element => Math.round(element.getBoundingClientRect().top + scrollY
+          - document.querySelector('.site-header').getBoundingClientRect().bottom - 40));
+        await scrollPage.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), target);
+        return target;
+      };
+      const sectionGap = selector => scrollPage.evaluate(selector => ({
+        gap: document.querySelector(selector).getBoundingClientRect().top - document.querySelector('.site-header').getBoundingClientRect().bottom,
+        atBottom: Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1,
+      }), selector);
+      await open(base + route);
       if (route.startsWith('/research/')) {
-        const opening = await snapPage.evaluate(() => {
+        const opening = await scrollPage.evaluate(() => {
           const hero = document.querySelector('.research-area .page-hero');
           const navigation = document.querySelector('.site-header').getBoundingClientRect();
           return {
@@ -343,61 +372,55 @@ let browser;
             border: parseFloat(getComputedStyle(hero).borderTopWidth),
           };
         });
-        assert(Math.abs(opening.scroll) < 1, `${label}: opening snap must not scroll past the page top`);
+        assert(Math.abs(opening.scroll) < 1, `${label}: the page must open at the top`);
         assert(opening.gap >= 16 && opening.gap <= 24, `${label}: opening spacing must be compact and visible`);
         assert.equal(opening.border, 0, `${label}: no colored line above the research header`);
-        await snapPage.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
-        await snapPage.mouse.wheel(0, -1500);
-        await snapPage.waitForTimeout(500);
-        assert(Math.abs(await snapPage.evaluate(() => scrollY)) < 1, `${label}: scrolling back up must reach the page top`);
+        await scrollPage.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+        // Earlier clicks can leave the pointer outside a narrower viewport; wheel over the navigation.
+        await scrollPage.mouse.move(0, 0);
+        await scrollPage.mouse.wheel(0, -1500);
+        await scrollPage.waitForTimeout(500);
+        assert(Math.abs(await scrollPage.evaluate(() => scrollY)) < 1, `${label}: scrolling back up must reach the page top`);
       }
-      const group = snapPage.locator('.roster-group').filter({ has: snapPage.locator('.section-context-sub', { hasText: /^PhD$/ }) });
-      const bounds = await group.evaluate(element => {
-        const rect = element.getBoundingClientRect();
-        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-        return { top: rect.top + scrollY - offset, bottom: rect.bottom + scrollY - innerHeight };
-      });
-      const scrollTo = async target => {
-        await snapPage.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), target);
-        let previous = await snapPage.evaluate(() => scrollY);
-        let stable = 0;
-        for (let attempt = 0; attempt < 30; attempt++) {
-          await snapPage.waitForTimeout(100);
-          const current = await snapPage.evaluate(() => scrollY);
-          stable = Math.abs(current - previous) < 0.25 ? stable + 1 : 0;
-          if (stable >= 3) return current;
-          previous = current;
+      const group = scrollPage.locator('.roster-group').filter({ has: scrollPage.locator('.section-context-sub', { hasText: /^PhD$/ }) });
+      const groupTarget = await placeBelowNavigation(group);
+      assert(Math.abs(await settle() - groupTarget) < 2, `${label}: a group start near the navigation must not pull the page`);
+      checks.groupStarts++;
+      if (route.startsWith('/research/')) {
+        // The reported case: a click just above the first group moved the page instead of following the team link.
+        const intro = scrollPage.locator('#people .section-heading p');
+        const introTarget = await placeBelowNavigation(intro);
+        assert(Math.abs(await settle() - introTarget) < 2, `${label}: the team introduction must stay where scrolling left it`);
+        const box = await intro.boundingBox();
+        await scrollPage.mouse.click(box.x + 8, box.y + 8);
+        assert(Math.abs(await settle() - introTarget) < 2, `${label}: clicking the team introduction must not move the page`);
+        checks.textClicks++;
+        for (const hash of ['#people', '#outcomes']) {
+          const chip = scrollPage.locator(`.research-stats a[href="${hash}"]`);
+          if (!await chip.count()) continue;
+          await scrollPage.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+          await chip.click();
+          await settle();
+          const { gap, atBottom } = await sectionGap(hash);
+          assert(Math.abs(gap) < 2 || (atBottom && gap > 0), `${label}: the ${hash} chip must land its section right below the navigation (gap ${gap}px)`);
+          checks.sectionLinks++;
         }
-        throw new Error(`${label}: scroll position did not settle`);
-      };
-      await scrollTo(bounds.top - 40);
-      const headingAligned = await group.evaluate(element => {
-        const heading = element.querySelector('.section-context-bar').getBoundingClientRect();
-        const navigation = document.querySelector('.site-header').getBoundingClientRect();
-        return Math.abs(heading.top - (navigation.bottom - 1)) < 2
-          && element.getBoundingClientRect().top > navigation.bottom - heading.height;
-      });
-      assert(headingAligned, `${label}: group heading must snap flush below navigation`);
-      checks.headingChecks++;
-      if (bounds.bottom - bounds.top > 630) {
-        const middle = (bounds.top + bounds.bottom) / 2;
-        assert(Math.abs(await scrollTo(middle) - middle) < 2, `${label}: middle of a tall group must scroll freely`);
-        checks.tallGroupChecks++;
-      }
-      // Short groups legitimately remain within proximity of their top target.
-      if (bounds.bottom - bounds.top > 270) {
-        const pastBottom = bounds.bottom + 80;
-        assert(Math.abs(await scrollTo(pastBottom) - pastBottom) < 2, `${label}: roster bottom must not create a snap stop`);
-        checks.groupBottomChecks++;
+        await scrollPage.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), introTarget);
+        await Promise.all([
+          scrollPage.waitForURL(url => url.pathname.endsWith('/people/')),
+          scrollPage.getByRole('link', { name: 'View the full MSRG team', exact: true }).click(),
+        ]);
+      } else {
+        await open(base + route + '#alumni');
+        await settle();
+        const { gap } = await sectionGap('#alumni');
+        assert(Math.abs(gap) < 2, `${label}: the Alumni menu link must land its section right below the navigation (gap ${gap}px)`);
+        checks.sectionLinks++;
       }
     }
-    if (width === 1440 && height === 420) {
-      assert(checks.tallGroupChecks > 0, `${viewportLabel}: short desktop must exercise free scrolling within a tall group`);
-      assert(checks.groupBottomChecks > 0, `${viewportLabel}: short desktop must exercise scrolling past a group bottom`);
-    }
-    console.log(`${engine}: ${viewportLabel} scroll checks passed (${checks.headingChecks} headings, ${checks.tallGroupChecks} tall-group middles, ${checks.groupBottomChecks} group bottoms)`);
+    console.log(`${engine}: ${viewportLabel} free-scrolling checks passed (${checks.groupStarts} group starts, ${checks.textClicks} text clicks, ${checks.sectionLinks} section links)`);
   }
-  await snapContext.close();
+  await scrollContext.close();
   async function openPersonalPage() {
     const [personal] = await Promise.all([
       page.waitForEvent('popup'),

@@ -1,5 +1,5 @@
 {{ define "main" }}
-  <section class="page-hero scroll-section">
+  <section class="page-hero">
     <div class="site-shell page-hero-grid">
       <div>
         <h1>{{ .Title }}</h1>
@@ -11,7 +11,7 @@
     <div class="site-shell card-grid">
       {{ range .RegularPages.ByTitle }}
         {{ $dataset := . }}
-        <article class="card scroll-section">
+        <article class="card">
           <p class="card-kicker">{{ .Params.source }}</p>
           <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
           <p>{{ .Params.summary }}</p>

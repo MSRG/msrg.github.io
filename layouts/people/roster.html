@@ -3,7 +3,7 @@
   {{ $current := $roster.current }}
   {{ $alumni := $roster.alumni }}
 
-  <section class="page-hero scroll-section">
+  <section class="page-hero">
     <div class="site-shell">
       <h1>{{ .Title }}</h1>
       <p class="page-summary">
@@ -21,7 +21,7 @@
     </div>
   </section>
 
-  <section id="alumni" class="page-section page-section-alt scroll-section">
+  <section id="alumni" class="page-section page-section-alt">
     <div class="site-shell">
       <div class="section-heading">
         <p class="eyebrow">Alumni archive</p>
@@ -34,7 +34,7 @@
       {{ range hugo.Data.content_schema.types.people.groups }}
         {{ $group := . }}
         {{ with where $alumni "Params.role" "in" .roles }}
-          <section class="roster-group scroll-section">
+          <section class="roster-group">
             <div class="section-heading"><h3>{{ $group.alumni }}</h3></div>
             {{ partial "people/alumni-list.html" . }}
           </section>

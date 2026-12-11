@@ -5,6 +5,7 @@
   {{ $publications := where (site.GetPage "/publications").RegularPages "Params.research" "intersect" (slice $slug) }}
   {{ $listedPublications := first 6 (sort $publications "Params.year" "desc") }}
   {{ $datasets := where (site.GetPage "/data-sets").RegularPages "Params.research" "intersect" (slice $slug) }}
+  {{ $allPublications := printf "%s?%s" ("/publications/" | relURL) (querify "research" $slug) }}
   {{ $outcomes := slice }}
   {{ range $publications.GroupByParam "year" "desc" }}
     {{ range .Pages.ByTitle }}
@@ -14,34 +15,40 @@
       {{ end }}
     {{ end }}
   {{ end }}
+  {{/* The outcomes section lists both publication outcomes and data sets. */}}
+  {{ $outcomeCount := add (len $outcomes) (len $datasets) }}
 
-  <article class="research-area">
-    <section class="page-hero scroll-section">
+  <article class="research-area{{ with .Params.accent }} area-{{ . }}{{ end }}">
+    <section class="page-hero">
       <div class="site-shell">
         <p class="eyebrow">Research area</p>
         <h1>{{ .Title }}</h1>
-        {{ with .Params.question }}<p class="page-question">{{ . }}</p>{{ end }}
-        <div class="page-intro">{{ .Params.blurb | markdownify }}</div>
-        {{ with .Params.acknowledgement }}
-          <p>{{ . }}</p>
-          <div class="research-support-logos">
-            {{ range $.Params.supporters }}
-              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><img src="{{ .logo | relURL }}" alt="{{ .name }}" width="{{ .width }}" height="{{ .height }}"></a>
+        <div class="research-hero-body{{ if .Params.hero_art }} has-art{{ end }}">
+          <div class="research-hero-text">
+            {{ with .Params.question }}<p class="page-question">{{ . }}</p>{{ end }}
+            <div class="page-intro">{{ .Params.blurb | markdownify }}</div>
+            {{ with .Params.acknowledgement }}
+              <p>{{ . }}</p>
+              <div class="research-support-logos">
+                {{ range $.Params.supporters }}
+                  <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><img src="{{ .logo | relURL }}" alt="{{ .name }}" width="{{ .width }}" height="{{ .height }}"></a>
+                {{ end }}
+              </div>
             {{ end }}
+            <ul class="research-stats">
+              <li><a href="#people"><strong>{{ len $people }}</strong> {{ if eq (len $people) 1 }}researcher{{ else }}researchers{{ end }} in this area</a></li>
+              <li><a href="{{ $allPublications }}"><strong>{{ len $publications }}</strong> {{ if eq (len $publications) 1 }}publication{{ else }}publications{{ end }}</a></li>
+              {{ with $outcomeCount }}<li><a href="#outcomes"><strong>{{ . }}</strong> {{ if eq . 1 }}research outcome{{ else }}research outcomes{{ end }}</a></li>{{ end }}
+            </ul>
           </div>
-        {{ end }}
-        <p class="page-summary">
-          {{ len $people }} {{ if eq (len $people) 1 }}researcher{{ else }}researchers{{ end }} in this area
-          · {{ len $publications }} {{ if eq (len $publications) 1 }}publication{{ else }}publications{{ end }}
-          · {{ len $datasets }} {{ if eq (len $datasets) 1 }}data set{{ else }}data sets{{ end }}
-        </p>
-        {{ if .Params.show_section_links }}
-          <p><a href="#outcomes">Outcomes</a> · <a href="#publications">Publications</a> · <a href="#people">People</a></p>
-        {{ end }}
+          {{ with .Params.hero_art }}
+            <figure class="research-hero-art"><img src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}"></figure>
+          {{ end }}
+        </div>
       </div>
     </section>
 
-    <section class="page-section scroll-section">
+    <section class="page-section">
       <div class="site-shell">
         <article class="content-panel prose">
           {{ .Content }}
@@ -49,8 +56,8 @@
       </div>
     </section>
 
-    {{ if or $outcomes $datasets }}
-    <section id="outcomes" class="page-section page-section-alt scroll-section">
+    {{ if $outcomeCount }}
+    <section id="outcomes" class="page-section page-section-alt">
       <div class="site-shell">
         <div class="section-heading">
           <h2>Research outcomes</h2>
@@ -70,7 +77,7 @@
     </section>
     {{ end }}
 
-    <section id="publications" class="page-section scroll-section">
+    <section id="publications" class="page-section">
       <div class="site-shell">
         <div class="section-heading">
           <h2>{{ if lt (len $listedPublications) (len $publications) }}Recent publications{{ else }}Publications{{ end }}</h2>
@@ -90,7 +97,7 @@
             <p class="muted">No publications are listed for this research area yet.</p>
           {{ end }}
         </div>
-        <p class="content-actions"><a class="button" href="{{ printf "%s?%s" ("/publications/" | relURL) (querify "research" $slug) }}">Browse all publications in this area</a></p>
+        <p class="content-actions"><a class="button" href="{{ $allPublications }}">Browse all publications in this area</a></p>
       </div>
     </section>
 

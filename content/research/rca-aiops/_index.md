@@ -4,7 +4,6 @@ slug = "rca-aiops"
 aliases = ["/research/distributed-machine-learning/"]
 legacy_research_ids = ["distributed-machine-learning"]
 layout = "area"
-show_section_links = true
 weight = 20
 accent = "teal"
 question = "How can we turn operational telemetry into reliable diagnosis and actionable incident response?"
@@ -18,6 +17,7 @@ supporters = [
   { name = "Bell Mobility", url = "https://www.bell.ca/Mobility", logo = "/images/support/bell.svg", width = 100, height = 60 },
   { name = "Natural Sciences and Engineering Research Council of Canada (NSERC)", url = "https://nserc-crsng.canada.ca/", logo = "/images/support/nserc.png", width = 145, height = 70 }
 ]
+hero_art = { src = "/images/research/rca-hero.svg", alt = "Illustration: symptoms in two connected services traced back to the one service that caused them.", width = 520, height = 360 }
 +++
 
 ## From telemetry to root causes
@@ -40,6 +40,8 @@ emphasis on diagnoses and repair decisions grounded in operational evidence.
 
 </div>
 
+<p class="stage-label stage-diagnose">Diagnose</p>
+
 ## Graph-guided diagnosis and incident response
 
 [GALA](/publications/gala-graph-augmented-llm-agents-for-root-cause-analysis-and-incident-response-in-microservices/),
@@ -48,6 +50,8 @@ LLM agents through local metrics, logs, and traces. It produces ranked diagnoses
 incident summaries, and action recommendations. SURE-Score, developed with
 industry site reliability engineers, assesses diagnostic quality beyond text
 similarity.
+
+<p class="stage-label stage-detect">Detect</p>
 
 ## Message-level anomaly detection
 
@@ -59,6 +63,8 @@ LLM during offline preparation to help organize failure domains, then trains
 a lightweight router and specialized experts for online detection with limited
 labeling effort.
 
+<p class="stage-label stage-respond">Respond</p>
+
 ## Telemetry-grounded repair
 
 Diagnosis can also provide context for changing code and configuration.
@@ -67,6 +73,8 @@ compares failure and reference telemetry to build a fault signature, locate
 candidate repair sites, and guide patch generation. Its verification process
 examines patch correctness, test integrity, and telemetry replay to connect
 automated repair with the incident that motivated it.
+
+<p class="stage-label stage-evaluate">Evaluate</p>
 
 ## Reliable agents and realistic evaluation
 
@@ -90,10 +98,14 @@ studies continuous operation with overlapping incidents and code or configuratio
 
 ## Current directions
 
+<div class="research-directions">
+
 - Correlating metrics, logs, and traces across service dependencies
 - Graph-guided and evidence-grounded LLM investigation
 - Connecting root cause diagnosis to remediation and automated repair
 - Evaluating diagnostic quality, agent reliability, and operational usefulness
+
+</div>
 
 This research connects with our work in [Data Management](/research/data-management/).
 We also continue research in **distributed AI and machine learning**, including

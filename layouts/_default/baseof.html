@@ -1,6 +1,5 @@
 <!doctype html>
-{{ $sectionSnapping := or .IsHome (in (slice "roster" "area" "overview") .Params.layout) (and .IsSection (eq .Section "data-sets")) }}
-<html lang="{{ or site.Language.Locale site.Locale "en-CA" }}"{{ if $sectionSnapping }} class="snap-page"{{ end }}>
+<html lang="{{ or site.Language.Locale site.Locale "en-CA" }}">
   <head>
     {{ partial "head.html" . }}
   </head>

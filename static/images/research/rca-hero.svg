@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="title desc">
+<title id="title">Root cause analysis</title>
+<desc id="desc">A service dependency graph in which two services show symptoms. Metrics, logs, and traces lead the investigation back to the one service that caused them.</desc>
+<style>
+.pulse{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+.pulse{animation:pulse 2.6s ease-out infinite}
+.flow{animation:flow 1.4s linear infinite}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes flow{to{stroke-dashoffset:-28}}}
+</style>
+<path d="M262 58L160 146" stroke="#a9bad0" stroke-width="2.5"/>
+<path d="M262 58L372 146" stroke="#a9bad0" stroke-width="2.5"/>
+<path d="M160 146L96 244" stroke="#a9bad0" stroke-width="2.5"/>
+<path d="M160 146L232 248" stroke="#a9bad0" stroke-width="2.5"/>
+<path d="M372 146L372 246" stroke="#a9bad0" stroke-width="2.5"/>
+<path d="M372 146L466 96" stroke="#a9bad0" stroke-width="2.5"/>
+<path d="M372 246L232 248" stroke="#a9bad0" stroke-width="2.5"/>
+<path class="flow" d="M232 248L160 146" stroke="#c8433a" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"/>
+<path class="flow" d="M232 248L372 246" stroke="#c8433a" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"/>
+<circle cx="232" cy="248" r="44" fill="#ffffff" fill-opacity="0.7"/>
+<circle class="pulse" cx="232" cy="248" r="28" fill="none" stroke="#c8433a" stroke-width="3"/>
+<circle cx="232" cy="248" r="44" fill="none" stroke="#13243c" stroke-width="4"/>
+<path d="M263.5 279.5L290 306" stroke="#13243c" stroke-width="9" stroke-linecap="round"/>
+<rect x="239" y="35" width="46" height="46" rx="12" fill="#ffffff" stroke="#1e3765" stroke-width="2.5"/>
+<path d="M251 50H273" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M251 58H273" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M251 66H273" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="137" y="123" width="46" height="46" rx="12" fill="#fff4dc" stroke="#c98500" stroke-width="2.5"/>
+<path d="M149 138H171" stroke="#7d5300" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M149 146H171" stroke="#7d5300" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M149 154H171" stroke="#7d5300" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="181" cy="125" r="10" fill="#c98500" stroke="#ffffff" stroke-width="2"/>
+<text x="181" y="129.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">!</text>
+<rect x="349" y="123" width="46" height="46" rx="12" fill="#ffffff" stroke="#1e3765" stroke-width="2.5"/>
+<path d="M361 138H383" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M361 146H383" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M361 154H383" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="73" y="221" width="46" height="46" rx="12" fill="#ffffff" stroke="#1e3765" stroke-width="2.5"/>
+<path d="M85 236H107" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M85 244H107" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M85 252H107" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="209" y="225" width="46" height="46" rx="12" fill="#c8433a" stroke="#9b2f28" stroke-width="2.5"/>
+<path d="M221 240H243" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M221 248H243" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M221 256H243" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="349" y="223" width="46" height="46" rx="12" fill="#fff4dc" stroke="#c98500" stroke-width="2.5"/>
+<path d="M361 238H383" stroke="#7d5300" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M361 246H383" stroke="#7d5300" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M361 254H383" stroke="#7d5300" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="393" cy="225" r="10" fill="#c98500" stroke="#ffffff" stroke-width="2"/>
+<text x="393" y="229.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">!</text>
+<rect x="443" y="73" width="46" height="46" rx="12" fill="#ffffff" stroke="#1e3765" stroke-width="2.5"/>
+<path d="M455 88H477" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M455 96H477" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M455 104H477" stroke="#1e3765" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="185" y="313" width="86" height="22" rx="11" fill="#c8433a"/>
+<text x="228" y="328.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">root cause</text>
+<rect x="16" y="18" width="132" height="74" rx="12" fill="#ffffff" stroke="#d5dfeb" stroke-width="1.5"/>
+<text x="30" y="38" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#586578">METRICS</text>
+<polyline points="30,76 46,73 60,75 74,70 88,73 100,72 112,48 122,72 136,70" fill="none" stroke="#2f6db5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="112" cy="48" r="4.5" fill="#c8433a" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="16" y="280" width="132" height="66" rx="12" fill="#ffffff" stroke="#d5dfeb" stroke-width="1.5"/>
+<text x="30" y="300" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#586578">LOGS</text>
+<rect x="30" y="308" width="104" height="5" rx="2.5" fill="#c5d0dc"/>
+<rect x="30" y="319" width="72" height="5" rx="2.5" fill="#c98500"/>
+<rect x="30" y="330" width="90" height="5" rx="2.5" fill="#c5d0dc"/>
+<rect x="372" y="284" width="132" height="62" rx="12" fill="#ffffff" stroke="#d5dfeb" stroke-width="1.5"/>
+<text x="386" y="304" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#586578">TRACES</text>
+<rect x="386" y="312" width="58" height="7" rx="3.5" fill="#6d4fb0"/>
+<rect x="402" y="323" width="36" height="7" rx="3.5" fill="#23746e"/>
+<rect x="394" y="334" width="96" height="7" rx="3.5" fill="#c8433a"/>
+</svg>

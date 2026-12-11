@@ -2,7 +2,7 @@
 {{ range hugo.Data.content_schema.types.people.groups }}
   {{ $group := . }}
   {{ with where $people "Params.role" "in" .roles }}
-    <section class="roster-group scroll-section">
+    <section class="roster-group">
       <h2 class="section-context-bar">
         <span class="section-context-group">{{ $group.heading }}</span>
         {{ with $group.subtitle }}
